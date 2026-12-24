@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernlandkarte Mathematik 1–10</title>
+<meta name="description" content="Interaktive Lernlandkarte für den Mathematikunterricht der Klassen 1 bis 10 nach dem Rahmenlehrplan Berlin-Brandenburg. Ein Suchfeld findet jeden Themenbereich, auch über Begriffe aus dem Lehrplan, und zeigt alle Voraussetzungen und darauf aufbauenden Themen nach Jahrgängen geordnet. Die fünf Leitideen erscheinen als farbige Linien eines U-Bahn-Plans; dazu Steckbriefe, Detailtabellen für jeden Doppeljahrgang, Kompetenzketten und Quellen.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Lernlandkarte">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+<style>
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+#install{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 14px}
+#install[hidden]{display:none}
+#install button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);cursor:pointer}
+#install button:focus-visible{outline:3px solid var(--l3);outline-offset:2px}
+#install p{margin:0;font-size:14px;color:var(--mute)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e3e6eb,#262b35);--soft:light-dark(#f4f5f7,#161a22);--l1:#e6261f;--l2:#ffb400;--l3:#0a5cff;--l4:#00a05a;--l5:#c0187a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:800}
+h2{font-size:clamp(28px,4vw,42px)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:70ch;margin:0 0 1.2em}
+.scroll{overflow-x:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px;margin:2px 4px 2px 0;background:var(--bg);color:var(--ink);font-family:inherit;cursor:pointer}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.rlp{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ori{border-style:dashed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header.band{padding-bottom:12px}
+header h1{font-size:clamp(32px,5vw,52px);margin-bottom:.2em}
+nav{display:flex;gap:8px;flex-wrap:nowrap;padding-block:10px}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);border-radius:99px;padding:8px 14px}
+nav a:hover,nav a:focus-visible{border-color:var(--ink)}
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.finder{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.finder label{font-weight:800;font-size:17px}
+.qwrap{position:relative;flex:1 1 320px;max-width:640px}
+#q{width:100%;font:inherit;font-size:17px;min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+#q:focus-visible{outline:3px solid var(--l3);outline-offset:2px}
+#qlist{position:absolute;left:0;right:0;top:calc(100% + 4px);margin:0;padding:6px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgb(0 0 0/.18);max-height:min(60vh,440px);overflow:auto}
+#qlist li{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:8px;cursor:pointer;min-height:44px}
+#qlist li[aria-selected=true],#qlist li:hover{background:var(--soft)}
+#qlist li .dot{margin-top:7px}
+#qlist b{display:block}
+#qlist small{color:var(--mute);font-size:13px}
+#qlist mark{background:light-dark(#fff0b3,#4a3d00);color:inherit;border-radius:3px}
+.quick{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.quick{display:none}.finder label{font-size:15px}}
+#map{display:block;width:100%;min-width:1060px;height:auto}
+#map .st{cursor:pointer}
+#map .st:focus{outline:none}
+#map .st:focus-visible circle.o{stroke:var(--ink);stroke-width:6}
+#map.sel .st.dim,#map.sel .ln.dim{opacity:.2}
+#map text{fill:var(--ink);font-family:Figtree,system-ui,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+<div class="bar">
+<div class="finder" role="search">
+<label for="q">Themenbereich angeben</label>
+<div class="qwrap"><input id="q" type="search" placeholder="z. B. Prozent, Median, Thales, lineare Gleichungen" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list"><ul id="qlist" role="listbox" aria-label="Treffer" hidden></ul></div>
+<div class="quick" id="quick"></div>
+</div>
+</div>
+<header class="band">
+<div class="in">
+<h1>Lernlandkarte Mathematik, Klasse 1 bis 10</h1>
+<p class="lead">Fünf Leitideen des Rahmenlehrplans Berlin-Brandenburg (Teil C Mathematik, Fassung 2023) als Liniennetz. Jede Station ist ein Themenbereich. Geben Sie oben einen Themenbereich oder einen Begriff aus dem Lehrplan ein, zum Beispiel „Dreisatz“ oder „Boxplot“: Die Karte zeigt alle Voraussetzungen und alles, was darauf aufbaut.</p>
+<div id="install" hidden><button type="button" hidden>App installieren</button><p hidden>Als App nutzen: in Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.</p></div>
+<div class="scroll"><nav aria-label="Abschnitte">
+<a href="#karte">1 Gesamtübersicht</a><a href="#weg">2 Voraussetzungen &amp; Folgethemen</a><a href="#netz">3 Steckbrief</a><a href="#baender">Jahrgangsbänder</a><a href="#detail">4 Doppeljahrgänge im Detail</a><a href="#ketten">5 Kompetenzketten</a><a href="#quellen">6 Quellen</a>
+</nav></div>
+</div>
+</header>
+
+<section class="band" id="karte" style="padding-top:8px">
+<div class="in">
+<div class="scroll" role="region" aria-label="Liniennetz der Leitideen"><svg id="map" viewBox="0 0 1400 680" aria-label="Liniennetz der fünf Leitideen von Klasse 1 bis 10"></svg></div>
+<div class="legend">
+<span><svg width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/><circle cx="13" cy="13" r="4" fill="var(--ink)"/></svg>Basiskompetenz (besonders folgenreich)</span>
+<span><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="3.5"/></svg>Themenbereich</span>
+<span><svg width="44" height="12" aria-hidden="true"><line x1="2" y1="6" x2="40" y2="6" stroke="var(--mute)" stroke-width="2.5" stroke-dasharray="5 4"/></svg>Voraussetzung (führt zur gewählten Station)</span>
+<span><svg width="44" height="12" aria-hidden="true"><line x1="2" y1="6" x2="40" y2="6" stroke="var(--ink)" stroke-width="3"/></svg>baut auf der gewählten Station auf</span>
+<span><b class="chip rlp" style="cursor:default">RLP</b>Niveaustufe im Rahmenlehrplan ausgewiesen</span>
+</div>
+<p class="note">Die Jahrgangsspalten ergeben sich aus der Zuordnung der Niveaustufen zu den Jahrgängen und sind Orientierung, keine curriculare Festlegung. Der Rahmenlehrplan ordnet Inhalte Niveaustufen (A–H) zu, nicht Klassen. Laut RLP (S. 36) werden für Lernende mit Ziel zweijährige Oberstufe Teile von F und G bereits in 7/8 realisiert.</p>
+</div>
+</section>
+
+<style>
+#weg{background:var(--soft)}
+.wh{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end;justify-content:space-between;margin-bottom:6px}
+.wh h2{margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.seg button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 14px;border:0;background:none;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--l3);outline-offset:-3px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0 18px;max-width:760px}
+.stat{background:var(--bg);border-radius:12px;padding:10px 16px}
+.stat b{display:block;font-size:30px;line-height:1.1}
+.stat span{font-size:13px;color:var(--mute)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}}
+.fcol>h3{font-size:18px;margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.grp{margin-bottom:12px}
+.grp h4{margin:0 0 6px;font-size:13px;color:var(--mute);font-weight:700}
+.it{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:8px 12px;margin-bottom:6px;cursor:pointer;min-height:44px}
+.it:hover,.it:focus-visible{border-color:var(--ink);border-left-color:var(--c);outline:none}
+.it b{font-size:15px}
+.it .tg{font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;margin-left:6px;background:var(--ink);color:var(--bg);vertical-align:2px}
+.it small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.it.ind{opacity:.85}
+.it.ind b{font-weight:600}
+.cur{background:var(--bg);border-radius:16px;padding:18px 20px;border-top:8px solid var(--c);position:sticky;top:96px}
+@media(max-width:900px){.cur{position:static;order:-1}}
+.cur h3{font-size:clamp(24px,3vw,30px)}
+.cur p{margin:6px 0;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:focus-visible{outline:2px solid var(--l3);outline-offset:2px}
+.empty{font-size:14px;color:var(--mute);background:var(--bg);border-radius:10px;padding:10px 12px}
+.path{margin-top:24px;background:var(--bg);border-radius:16px;padding:18px 20px}
+.path h3{font-size:20px}
+.path ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px}
+.path li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.path li::before{content:counter(s);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:13px}
+.path li button{all:unset;cursor:pointer;font-weight:700}
+.path li button:focus-visible{outline:2px solid var(--ink)}
+.path li small{display:block;color:var(--mute);font-size:13px}
+</style>
+<section class="band" id="weg">
+<div class="in">
+<div class="wh"><h2 id="wt">Voraussetzungen und Folgethemen</h2>
+<div class="seg" role="group" aria-label="Umfang der Anzeige"><button id="mAll" aria-pressed="true">Ganze Kette</button><button id="mDir" aria-pressed="false">Nur direkte</button></div></div>
+<div class="stats" id="stats"></div>
+<div class="flow">
+<div class="fcol"><h3><svg width="30" height="10" aria-hidden="true"><line x1="1" y1="5" x2="29" y2="5" stroke="var(--mute)" stroke-width="2.5" stroke-dasharray="5 4"/></svg>Was vorher sitzen muss</h3><div id="pre"></div></div>
+<div class="cur" id="cur"></div>
+<div class="fcol"><h3><svg width="30" height="10" aria-hidden="true"><line x1="1" y1="5" x2="29" y2="5" stroke="var(--ink)" stroke-width="3"/></svg>Was darauf aufbaut</h3><div id="post"></div></div>
+</div>
+<div class="path" id="path"></div>
+</div>
+</section>
+
+<style>
+.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.ex{grid-template-columns:minmax(0,1fr)}.ex .mid{order:-1}}
+.col h3{font-size:17px;margin-top:4px}
+.ed{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.ed button{all:unset;cursor:pointer;font-weight:700;display:flex;gap:8px;align-items:center}
+.ed button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ed p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.mid{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px);border-top:8px solid var(--c,var(--ink))}
+.mid h3{font-size:clamp(24px,3vw,32px)}
+.mid h4{margin:18px 0 6px;font-size:16px}
+.mid h4 b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-size:13px;margin-right:8px}
+.mid ul{margin:0;padding-left:20px}
+.mid li{margin:3px 0}
+.box{border-radius:10px;padding:10px 14px;margin-top:8px;font-size:15px}
+.err{background:light-dark(#fff1f0,#2a1414);border:1px solid light-dark(#ffc9c4,#5a2420)}
+.dia{background:light-dark(#eef5ff,#121c2e);border:1px solid light-dark(#c8dcff,#24406e)}
+.box strong{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
+label.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;font-weight:600}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+select:focus-visible{outline:2px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap}
+</style>
+<section class="band" id="netz">
+<div class="in">
+<h2>Steckbrief des Themenbereichs</h2>
+<p class="lead">Die Punkte A bis E zum gewählten Thema. Links stehen die direkten Voraussetzungen, rechts die direkten Folgethemen, jeweils mit fachlicher Begründung. Ein Tipp auf ein Thema springt dorthin.</p>
+<label class="pick" for="pick">Thema wählen <select id="pick"></select></label>
+<div class="ex" id="explorer">
+<div class="col"><h3>Braucht direkt</h3><div id="inc"></div><h3 style="margin-top:16px">Vollständige Vorkette</h3><div class="chips" id="anc"></div></div>
+<article class="mid" id="mid"></article>
+<div class="col"><h3>Wird gebraucht für</h3><div id="out"></div><h3 style="margin-top:16px">Alles, was darauf aufbaut</h3><div class="chips" id="desc"></div></div>
+</div>
+</div>
+</section>
+
+<style>
+#baender{background:var(--soft)}
+.niv{display:grid;grid-template-columns:minmax(120px,1.4fr) repeat(10,minmax(0,1fr));gap:4px;min-width:760px;font-size:14px}
+.niv .h{font-weight:700;text-align:center;color:var(--mute)}
+.niv .r{font-weight:600;align-self:center}
+.niv .c{border-radius:6px;padding:6px 4px;text-align:center;font-weight:700;color:#fff;background:color-mix(in srgb,var(--l3) calc(var(--k)*12% + 18%),#8b93a3)}
+.bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.bd{border-top:4px solid var(--ink);padding-top:10px}
+.bd h3{font-size:22px;margin-bottom:2px}
+.bd .nv{font-size:13px;color:var(--mute);margin:0 0 8px}
+.bd p{margin:6px 0;font-size:15px;display:flex;gap:8px}
+.bd .dot{margin-top:7px}
+</style>
+<section class="band" id="baender">
+<div class="in">
+<h2>Jahrgangsbänder und Niveaustufen</h2>
+<p class="lead">Offizielle Zuordnung der Niveaustufen zu Jahrgängen (RLP Teil C, Kap. 2). Daraus ergeben sich die Bänder der Karte. Grundlegendes und erweitertes Niveau trennen sich ab Klasse 7.</p>
+<div class="scroll"><div class="niv" id="niv"></div></div>
+<p class="note">Berlin: Grundschule 1–6, ISS und Gymnasium ab 7. Brandenburg: Grundschule 1–6, Oberschule (EBR = grundlegend, FOR = erweitert) und Gymnasium ab 7. Förderschwerpunkt Lernen ist hier nicht abgebildet (Jg. 7–10 überwiegend D, teils E).</p>
+<div class="bands" id="bands"></div>
+</div>
+</section>
+
+<style>
+#detail .scroll{background:var(--soft);border-radius:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs button{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--l3);outline-offset:2px}
+.dhead{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;margin-bottom:10px}
+.dhead h3{font-size:26px;margin:0}
+.dhead p{margin:0;color:var(--mute);font-size:15px}
+.dsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 16px;margin:0 0 16px;font-size:14px}
+.dsum p{margin:0;display:flex;gap:8px}
+.dsum .dot{margin-top:6px}
+table{border-collapse:collapse;width:100%}
+#td{min-width:1100px}
+@media(max-width:600px){#td{min-width:0}}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td b{font-size:15px}
+td .tag{display:block;margin-top:4px;font-size:12.5px;color:var(--mute)}
+td ul{margin:0;padding-left:16px}
+td button.lk{all:unset;cursor:pointer;font-weight:800;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+td button.lk:focus-visible{outline:2px solid var(--ink)}
+</style>
+<section class="band" id="detail">
+<div class="in">
+<h2>Doppeljahrgänge im Detail</h2>
+<p class="lead">Für jeden Doppeljahrgang eine Tabelle: Voraussetzungen aus früheren Jahrgängen, Kompetenzen, Stolpersteine, Diagnoseaufgaben und der Anschluss in den folgenden Jahrgängen. Ab Klasse 7 steht unter dem Thema, wie sich grundlegendes und erweitertes Niveau unterscheiden.</p>
+<div class="tabs" role="tablist" aria-label="Doppeljahrgang" id="tabs"></div>
+<div id="dpanel" role="tabpanel">
+<div class="dhead"><h3 id="dt"></h3><p id="dn"></p></div>
+<div class="dsum" id="dsum"></div>
+<div class="scroll"><table class="stack" id="td"><thead><tr><th>Thema</th><th>Voraussetzungen</th><th>Kompetenzen</th><th>Typische Schwierigkeiten</th><th>Diagnoseaufgaben</th><th>Anschluss</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+</section>
+
+<style>
+#ketten{background:var(--soft)}
+.chains{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.ch h3{font-size:20px}
+.ch ol{list-style:none;margin:0;padding:0}
+.ch li{position:relative;padding:0 0 14px 26px}
+.ch li::before{content:"";position:absolute;left:6px;top:8px;bottom:-8px;width:4px;background:var(--line)}
+.ch li:last-child::before{display:none}
+.ch li i{position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;border:4px solid var(--c);background:var(--bg)}
+.ch li button{all:unset;cursor:pointer;font-weight:700}
+.ch li button:focus-visible{outline:2px solid var(--ink)}
+.ch li small{color:var(--mute);font-size:13px;margin-left:6px}
+.ch li p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="ketten">
+<div class="in">
+<h2>Kompetenzketten vom ersten Auftreten bis zur Anwendung</h2>
+<p class="lead">Zehn zentrale Ketten. Unter jedem Schritt steht, warum der nächste ihn braucht und wie die Kompetenz weiterentwickelt wird.</p>
+<div class="chains" id="chains"></div>
+</div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:20px}
+.two > div{background:var(--soft);border-radius:12px;padding:16px 18px}
+.two h3{font-size:18px}
+.two ul{margin:0;padding-left:18px;font-size:15px}
+#quellen a{color:var(--l3)}
+</style>
+<section class="band" id="quellen">
+<div class="in">
+<h2>Quellen und fachliche Absicherung</h2>
+<p class="lead">Grundlage: Rahmenlehrplan Jahrgangsstufen 1–10 Berlin-Brandenburg, Teil C Mathematik, Fassung 2023 (Berlin: gültig ab 1.8.2024, ab Schuljahr 2025/26 für alle Jahrgänge; Brandenburg: ab 1.8.2023, ab 2024/25 für alle Jahrgänge). Alle Seitenangaben und Niveaustufen wurden an der Berliner Fassung vom 14.08.2023 (66 Seiten) geprüft.</p>
+<div class="scroll" style="background:var(--soft);border-radius:12px"><table class="stack"><thead><tr><th>Abschnitt</th><th>Inhalt</th><th>Seiten</th><th>Genutzt für</th></tr></thead><tbody id="src"></tbody></table></div>
+<div class="two">
+<div><h3>Offizielle Vorgaben (RLP)</h3><ul>
+<li>Die fünf Leitideen L1–L5 mit ihren Teilbereichen und die Kompetenzbereiche K1–K7.</li>
+<li>Die Niveaustufen A–H und ihre Zuordnung zu Jahrgängen und Schulformen.</li>
+<li>Die Niveaustufe jeder Station (Abzeichen „RLP“), z. B. Brüche D, Winkelsätze D, Pythagoras E, Distributivgesetz F, lineare Funktionen F, Trigonometrie G.</li><li>Kumulatives Lernen: Inhalte vorangehender Stufen sind in der Regel Voraussetzung (Kap. 3, S. 36).</li>
+<li>Die Suchbegriffe der Themensuche stammen überwiegend aus dem Wortlaut von Kap. 3; ergänzt sind gängige Unterrichtsbegriffe wie „ggT“ oder „pq-Formel“.</li>
+</ul></div>
+<div><h3>Didaktische Interpretation (diese Karte)</h3><ul>
+<li>Die Platzierung in Jahrgangsbändern, insbesondere innerhalb 7/8 und 9/10.</li>
+<li>Alle Abhängigkeitspfeile und ihre Begründungen, die Basiskompetenz-Markierung und die vorgeschlagene Reihenfolge zum Aufarbeiten.</li>
+<li>Voraussetzungen, Fehlvorstellungen, Diagnoseaufgaben, Differenzierungshinweise.</li>
+<li>Strahlensatz-Ideen: im RLP nicht namentlich genannt, hier als Teil von „Ähnlichkeit“ ergänzt.</li>
+<li>Nicht als eigene Station abgebildet: das Wahlpflichtfach (3.6) und die Änderungsraten ganzrationaler Funktionen (H, S. 61).</li>
+</ul></div>
+</div>
+<p class="note">Fundstellen: <a href="https://hcg-berlin.de/wp-content/uploads/rahmenlehrplan-teil-c_mathe-1-10.pdf">RLP Teil C Mathematik 1–10 (PDF, Fassung 2023)</a> · <a href="https://bildungsserver.berlin-brandenburg.de/rlp-online/c-faecher/mathematik/materialien">RLP online, Materialien Mathematik</a> · <a href="https://bravors.brandenburg.de/verwaltungsvorschriften/vvrlpcm">VV Rahmenlehrpläne Brandenburg (Inkraftsetzung)</a>. Geprüft an: Teil C Mathematik, Berliner Fassung, Stand 14.08.2023.</p>
+</div>
+</section>
+
+<script>
+{
+const LN=['','Zahlen & Operationen','Größen & Messen','Raum & Form','Gleichungen & Funktionen','Daten & Zufall'];
+const BN=['Kl. 1–2','Kl. 3–4','Kl. 5–6','Kl. 7–8','Kl. 9–10'];
+const BV=['A–B','C','C–D (E)','D–F','F–H'];
+const col=l=>`var(--l${l})`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Knoten: id, L, b(and), t(itel), n(iveau), s(rc: 1 = im RLP ausgewiesen), r(lp-Stelle), x (basis), K, v(ertieft), k, u[[Voraussetzung, Diagnose]], h, f, sg(nal), w(iederholen), g (Differenzierung 7/8) */
+const N=[
+{id:'z1',L:1,b:0,t:'Zahlvorstellung bis 100',n:'A/B',s:1,r:'3.1, S. 38',x:1,K:'K4 K5 K6',v:'3/4 (bis 1 Million)',
+k:'Zahlen bis 100 darstellen, ordnen und zerlegen; Teil-Ganzes-Beziehung; strukturierte Anzahlerfassung mit Fünfer- und Zehnerstruktur.',
+u:[['Sicheres Zählen vorwärts, rückwärts und ab beliebiger Zahl','Zähle von 17 rückwärts bis 9.'],['Quasi-simultane Mengenerfassung bis 10','Zwanzigerfeld mit 8 Punkten 2 Sekunden zeigen: Wie viele? Wie hast du es gesehen?'],['Zahlzerlegung bis 10','7 Plättchen, einige unter einem Becher, 3 sind zu sehen: Wie viele sind versteckt?']],
+h:['Würfel- und Fingerbilder','Raumlage-Begriffe (links, rechts)'],
+f:['Zählendes Rechnen verfestigt sich','Zahlendreher (vierunddreißig wird 43)','Zehner werden nicht als Bündel gesehen'],
+sg:'Das Kind zählt bei 5 + 3 alle Finger einzeln ab und bestimmt Anzahlen im Zwanzigerfeld nur durch Einzelzählen.',
+w:'Blitzblick-Übungen am Zwanzigerfeld, Zahlzerlegungen, Bündeln mit Material.'},
+{id:'z3',L:1,b:0,t:'Operations­vorstellungen',n:'A/B',s:1,r:'3.1, S. 39',x:1,K:'K4 K6',v:'3/4, 5/6',
+k:'Addition und Subtraktion als Hinzufügen, Wegnehmen, Ergänzen, Vergleichen; Multiplikation als wiederholte Addition und Rechteckfeld; Division als Aufteilen und Verteilen; Umkehr- und Tauschaufgaben.',
+u:[['Teil-Ganzes-Verständnis','Lege zu 8 = 5 + 3 eine Rechengeschichte und ein Bild.'],['Zahlzerlegungen bis 10 automatisiert','Blitzrechnen: Was fehlt bis 10 bei 6, 3, 8?']],
+h:['Verdoppeln und Halbieren','Nachbaraufgaben'],
+f:['„Minus macht immer kleiner“','Malaufgabe nur als Zählen in Schritten','Division nur als Rechnen mit Rest'],
+sg:'Kann zu 3 · 4 kein Punktefeld zeichnen; erkennt Tausch- und Umkehraufgaben nicht.',
+w:'Darstellungswechsel Handlung – Bild – Symbol, Rechengeschichten, Punktefelder.'},
+{id:'z2',L:1,b:1,t:'Stellenwert­system',n:'B/C',s:1,r:'3.1, S. 38',x:1,K:'K4 K5',v:'5/6 (Dezimalzahlen), 9/10 (Zehnerpotenzen)',
+k:'Bündeln und Entbündeln, Stellenwerttafel, Zahlen bis 1 Million lesen, schreiben, ordnen und runden.',
+u:[['Zahlvorstellung bis 100 mit Zehnerbündelung','4 Zehnerstangen und 13 Einzelwürfel: Welche Zahl ist das?'],['Bedeutung der Ziffernposition','Was bedeutet die 3 in 37 und in 73?']],
+h:['Erfahrungen mit Geld (Euro, Cent)','Hunderterfeld'],
+f:['Nullen „zählen nicht“ (3050 wird als 350 notiert)','Fehler beim Übergang 999 + 1'],
+sg:'Fehler bei Zahlen mit Nullen, bei Zählschritten über Hunderter, beim Runden.',
+w:'Bündeln mit Material, Plättchen in der Stellenwerttafel umlegen.'},
+{id:'z4',L:1,b:1,t:'Einmaleins & schriftliche Verfahren',n:'B/C/D',s:1,r:'3.1, S. 39, 41',x:0,K:'K5',v:'5/6 (Division mit zweistelligem Divisor)',
+k:'Kleines Einmaleins automatisiert; halbschriftliche Strategien; schriftliche Addition, Subtraktion, Multiplikation (C), Division mit zweistelligem Divisor (D).',
+u:[['Kernaufgaben des 1×1 (·1, ·2, ·5, ·10)','7 · 8: Wie kannst du das aus 5 · 8 ableiten?'],['Stellenwertverständnis','Rechne 405 − 178 schriftlich und erkläre jeden Übertrag.']],
+h:['Überschlagsrechnen','Rundungsregeln'],
+f:['„Kleinere von größerer Ziffer“: 52 − 27 = 35','Übertrag falsch notiert','Fehlende Null im Quotienten'],
+sg:'Verfahren werden mechanisch ausgeführt, Ergebnisse ohne Überschlag nicht kontrolliert.',
+w:'Halbschriftliches Rechnen vor dem Verfahren, Überschlag als Pflichtschritt.'},
+{id:'z10',L:1,b:2,t:'Teilbarkeit & Primzahlen',n:'C/D',s:1,r:'3.1, S. 39–40',x:0,K:'K1 K5',v:'5/6 (Brüche kürzen, Hauptnenner)',
+k:'Teilbarkeitsregeln für 2, 5, 10 und 100 nutzen (C); Teilbarkeitsregeln auch für 3, 4, 6, 9, 25 und 50, Primzahlen erkennen, gemeinsame Teiler und Vielfache zweier Zahlen angeben (D).',
+u:[['Kleines 1×1 automatisiert','Welche Zahlen bis 50 sind durch 6 teilbar? Woran erkennst du sie?'],['Division mit Rest','Verteile 47 Bonbons gerecht an 6 Kinder. Wie viele bleiben übrig?'],['Stellenwertverständnis','Warum ist jede Zahl mit der Endziffer 0 durch 10 teilbar?']],
+h:['Rechteckfelder legen (Teiler als Seitenlängen)'],
+f:['1 wird als Primzahl gezählt','Alle ungeraden Zahlen gelten als Primzahlen (9, 15, 21)','Quersummenregel auf die 4 übertragen'],
+sg:'Findet beim Kürzen keinen gemeinsamen Teiler; bildet den Hauptnenner stets als Produkt der Nenner.',
+w:'Teilertreppen und Rechteckfelder, Vielfachenreihen am Hunderterfeld, Sieb des Eratosthenes.'},
+{id:'z5',L:1,b:2,t:'Brüche & Anteile',n:'D',s:1,r:'3.1, S. 40–41',x:1,K:'K1 K4 K5',v:'7/8 (rationale Zahlen, Prozent), 9/10 (Wahrscheinlichkeit, Potenzen)',
+k:'Anteile als Brüche darstellen, erweitern, kürzen, vergleichen, am Zahlenstrahl ordnen; Bruchteile von Größen; Grundrechenarten mit Brüchen.',
+u:[['Division als Verteilen','3 Pizzen gerecht an 4 Kinder: Wie viel bekommt jedes? Zeichne.'],['Teiler und Vielfache aus dem 1×1','Nenne alle Teiler von 24. Kleinstes gemeinsames Vielfaches von 4 und 6?'],['Teil-Ganzes-Verständnis','Färbe 3/4 eines Rechtecks; bestimme dann 3/4 von 12 Plättchen.']],
+h:['Halbe und Viertel bei Größen (½ h, ¼ kg)'],
+f:['Zähler und Nenner getrennt addiert: 1/2 + 1/3 = 2/5','„Größerer Nenner heißt größerer Bruch“','Anteil ohne Bezugsganzes','Ungleich große Teile werden als Drittel akzeptiert'],
+sg:'Vergleicht 3/8 und 3/5 falsch; kann 3/4 nicht auf dem Zahlenstrahl verorten.',
+w:'Bruchstreifen, Rechteckmodell, Bezug zum Ganzen; Teiler und Vielfache.'},
+{id:'z6',L:1,b:2,t:'Dezimalzahlen',n:'D',s:1,r:'3.1, S. 40–41',x:0,K:'K4 K5',v:'7/8 (Prozent, rationale Zahlen)',
+k:'Dezimalzahlen als Schreibweise von Zehnerbrüchen; vergleichen, runden, rechnen; Bruch und Dezimalzahl ineinander umwandeln.',
+u:[['Stellenwertsystem, auch rechts vom Komma','Ordne 0,7; 0,25; 0,3 und begründe mit der Stellenwerttafel.'],['Zehnerbrüche','Schreibe 3/10 und 27/100 als Dezimalzahl.'],['Größen mit Komma','2,05 m = ? cm']],
+h:['Rechnen mit Geld'],
+f:['„Längere Zahl ist größer“ (0,25 > 0,7)','0,3 · 0,2 = 0,6','Komma trennt zwei Zahlen (3,15 + 1,9 = 4,24)'],
+sg:'Fehler beim Größenvergleich und bei der Kommasetzung in Produkten.',
+w:'Stellenwerttafel mit Zehnteln und Hundertsteln, Geld- und Längenkontexte.'},
+{id:'z7',L:1,b:3,t:'Rationale Zahlen',n:'E',s:1,r:'3.1, S. 40–41',x:1,K:'K1 K4 K5',v:'9/10 (Terme, Potenzen mit negativen Exponenten)',
+k:'Negative Zahlen darstellen und ordnen (Zahlengerade, Temperatur, Konto); Betrag, Gegenzahl; Grundrechenarten in ℚ, Vorzeichenregeln, Rechengesetze.',
+u:[['Sicheres Bruch- und Dezimalrechnen','Erst 3/4 − 1/6, dann −3/4 + 1/6.'],['Zahlengerade als Modell','Markiere −1,5 und 2/3 auf der Zahlengerade.'],['Subtraktion als Unterschied','Wie groß ist der Unterschied zwischen −4 °C und 7 °C?']],
+h:['Koordinatensystem im 1. Quadranten'],
+f:['„Minus mal minus gibt plus“ als sinnfreie Regel','−5 > −2','Rechen- und Vorzeichen verwechselt','−3² = 9'],
+sg:'Unsicherheit bei Temperaturdifferenzen und Kontoständen; Vorzeichenfehler beim Umformen.',
+w:'Zahlengerade, Pfeilmodell, Guthaben-Schulden-Kontext.',
+g:'Grundlegend (D/E): Zahlengerade, Ordnen, Addieren und Subtrahieren in Kontexten. Erweitert/Gymnasium (E): alle Grundrechenarten, Rechengesetze begründen.'},
+{id:'z8',L:1,b:3,t:'Prozent- & Zinsrechnung',n:'E/F',s:1,r:'3.1, S. 40–43',x:1,K:'K3 K4 K5',v:'9/10 (Wachstum, Zinseszins, bedingte Wahrscheinlichkeit)',
+k:'Prozente als Hundertstel deuten; Grundwert, Prozentwert, Prozentsatz bestimmen (Prozentstreifen, Dreisatz, Verhältnisgleichungen, Prozentsatz als Operator) (E); Rabatt und Zinsen (F).',
+u:[['Brüche auf Hundertstel erweitern','Wie viel Prozent sind 3/20? Und 7 von 25?'],['Proportionale Zuordnung, Dreisatz','8 % sind 24 €. Wie viel sind 100 %?'],['Dezimalzahlen multiplizieren','0,85 · 240 = ?']],
+h:['Überschlagen und Runden'],
+f:['Prozentsätze werden addiert: +20 % und dann −20 % ergibt den Ausgangswert','Grundwert und Prozentwert verwechselt','Prozent als absolute Größe'],
+sg:'Ergebnisse werden nicht auf Plausibilität geprüft; zweistufige Rabattaufgaben scheitern.',
+w:'Prozentstreifen, Brüche als Prozente (1/4 = 25 %), Dreisatz.',
+g:'Stufe E: Prozentstreifen, Dreisatz, Verhältnisgleichungen, Prozentsatz als Operator (·0,85). Stufe F: Rabatt und Zinsen, auch mit digitalen Werkzeugen. Grundlegend in 7/8 vor allem E, erweitert/Gymnasium E und F.'},
+{id:'z9',L:1,b:4,t:'Potenzen, Wurzeln, reelle Zahlen',n:'F/G/H',s:1,r:'3.1, S. 42–43',x:0,K:'K1 K5',v:'Sek II',
+k:'Zehnerpotenzen mit natürlichem Exponenten, Quadrat- und Kubikwurzel (F); Irrationalität (π, √2), Potenzgesetze, negative Exponenten (G); Logarithmus (H).',
+u:[['Potenz als fortgesetzte Multiplikation','Schreibe 2·2·2·2·2 als Potenz. Was ist 2⁵ − 5²?'],['Bruch- und Vorzeichenrechnung','(2/3)² = ? und 10⁻² als Bruch?'],['Stellenwertsystem','Schreibe 42 000 000 mithilfe einer Zehnerpotenz.']],
+h:['Flächen- und Volumeneinheiten (m², m³)'],
+f:['2³ = 6','√(a + b) = √a + √b','(−3)² und −3² gleichgesetzt','10⁻² für negativ gehalten'],
+sg:'Fehler bei Einheitenumrechnung mit m² und m³; Taschenrechner-Ausgaben in E-Notation werden nicht verstanden.',
+w:'Quadratzahlen bis 20² automatisieren, Potenz als Kurzschreibweise.'},
+
+{id:'g1',L:2,b:0,t:'Größen vergleichen & messen',n:'A/B',s:1,r:'3.2, S. 44',x:1,K:'K5',v:'3/4',
+k:'Längen, Geldwerte und Zeitspannen vergleichen; mit selbstgewählten und standardisierten Einheiten messen; Stützpunktvorstellungen (1 m, 1 cm).',
+u:[['Zählen und Zahlvorstellung','Miss die Tischlänge mit Büroklammern. Warum kommen andere auf andere Ergebnisse?'],['Direktes Vergleichen','Ordne drei Stäbe der Länge nach, ohne Lineal.']],
+h:['Alltagserfahrungen mit Uhr und Einkaufen'],
+f:['Am Lineal ab 1 statt ab 0 gemessen','Größere Einheit heißt größere Maßzahl'],
+sg:'Lineal wird falsch angelegt; keine Vorstellung, wie lang 1 m ist.',
+w:'Messen mit Körpermaßen, Stützpunkte (Tür ≈ 2 m).'},
+{id:'g2',L:2,b:1,t:'Einheiten & Sachrechnen',n:'C',s:1,r:'3.2, S. 44–45',x:0,K:'K3 K5',v:'5/6 (Dezimalschreibweise bei Größen, D)',
+k:'Einheiten von Länge, Masse, Zeit, Geld und Hohlmaßen umrechnen; halbe, viertel, dreiviertel bei Größenangaben; Umfang durch Auszählen; Sachaufgaben mit Überschlag lösen. Die Dezimalschreibweise bei Größen folgt erst auf Stufe D.',
+u:[['Stellenwertsystem','3 km 40 m = ? m'],['Multiplizieren und Dividieren mit 10, 100, 1000','7000 g = ? kg; 3 kg 250 g = ? g']],
+h:['Zeitspannen am Zeitstrahl'],
+f:['Zeit dezimal gedacht: 1,5 h = 1 h 50 min','Falsche Umrechnungszahl (1 m = 10 cm)'],
+sg:'Fehler bei gemischten Einheiten und Zeitspannen.',
+w:'Einheitentabelle, Stützpunktwerte.'},
+{id:'g3',L:2,b:2,t:'Fläche & Volumen: Rechteck, Quader',n:'D',s:1,r:'3.2, S. 46–47',x:1,K:'K4 K5',v:'7/8 (Dreieck, Parallelogramm, Kreis, Prismen), 9/10 (Körper)',
+k:'Flächeninhalt als Auslegen mit Einheitsquadraten; Rechenverfahren für Rechteck und aus Rechtecken zusammengesetzte Flächen; Volumen und Oberflächeninhalt von Quadern; Flächen-, Volumen- und Winkeleinheiten (mm² bis m³, Grad).',
+u:[['Multiplikation als Rechteckfeld','Wie viele 1-cm-Quadrate passen in ein Rechteck 4 cm × 6 cm, ohne alle zu zählen?'],['Längeneinheiten umrechnen','1 m² = ? cm². Begründe mit einer Skizze.']],
+h:['Figuren zerlegen und ergänzen'],
+f:['Umfang und Flächeninhalt verwechselt','1 m² = 100 cm²','„Fläche wächst wie Umfang“'],
+sg:'Formeln ohne Vorstellung; Einheitenfehler (cm statt cm²).',
+w:'Auslegen, Zerlegen, Ergänzen; Einheitsquadrat zeichnen.'},
+{id:'g4',L:2,b:3,t:'Vielecke & Kreis: Umfang & Fläche',n:'E',s:1,r:'3.2, S. 47',x:0,K:'K2 K5',v:'9/10 (Zylinder, Kegel, Bogenmaß H)',
+k:'Flächenformeln für Parallelogramm und Dreieck nach „Grundseite mal Höhe“ begründen (Zerlegen, Ergänzen); π als Verhältnis Umfang zu Durchmesser; Umfang und Flächeninhalt von Kreisen und Kreisteilen.',
+u:[['Rechteckformel und Zerlegen von Flächen','Zerschneide ein Parallelogramm so, dass ein Rechteck entsteht. Was bleibt gleich?'],['Flächenbegriff','Schätze die Fläche eines Kreises mit r = 5 cm zwischen zwei Quadraten ab.'],['Proportionalität','Verdoppelt sich der Umfang, wenn der Durchmesser sich verdoppelt? Und die Fläche?'],['Dezimalzahlen, Quadrieren','3,14 · 2,5² = ?']],
+h:['Kreise mit dem Zirkel zeichnen, Radius und Durchmesser'],
+f:['r und d verwechselt','π · r² mit (π · r)² verwechselt','Fläche verdoppelt sich mit r'],
+sg:'Formeln werden vertauscht; keine Kontrolle mit A ≈ 3r².',
+w:'Kreis in Sektoren schneiden und zum „Rechteck“ legen; Abschätzen mit Quadraten.',
+g:'Grundlegend: Formeln anwenden, Kreis mit π ≈ 3,14. Erweitert: Formeln begründen, Kreisteile, Umkehraufgaben (r gesucht).'},
+{id:'g5',L:2,b:3,t:'Prismen & Zylinder',n:'E',s:1,r:'3.2, S. 47; 3.3, S. 52',x:0,K:'K4 K5',v:'9/10 (Pyramide, Kegel, Kugel)',
+k:'Netze, Oberfläche und Volumen (V = G · h) von Prismen und Zylindern.',
+u:[['Flächeninhalte ebener Figuren','Grundfläche eines Prismas mit dreieckiger Grundfläche (g = 6 cm, h = 4 cm)?'],['Quadervolumen und Netze','Skizziere das Netz eines Quaders 2 × 3 × 4.'],['Kreisfläche','Fläche eines Kreises mit d = 10 cm?']],
+h:['Schrägbilder lesen'],
+f:['Oberfläche und Volumen verwechselt','Grundfläche als „unten liegende Fläche“ statt als Deckfläche'],
+sg:'Netze werden dem Körper nicht zugeordnet.',
+w:'Körpermodelle, Netze falten, Würfelbauten.',
+g:'Grundlegend: Volumen mit Formel, Netze. Erweitert: zusammengesetzte Körper, Umkehraufgaben.'},
+{id:'g8',L:2,b:3,t:'Geschwindigkeit & Dichte',n:'E',s:1,r:'3.2, S. 47',x:0,K:'K3 K5',v:'9/10 (Änderungsraten, Anwendungen in Physik)',
+k:'Zusammengesetzte Größen wie Geschwindigkeit (km/h, m/s) und Dichte (g/cm³) in Rechnungen verwenden, Einheiten umrechnen, Ergebnisse in Bezug auf die Sachsituation bewerten.',
+u:[['Einheiten umrechnen','1 h 15 min = ? min; 2,5 km = ? m'],['Proportionale Zuordnung, Dreisatz','Ein Radfahrer fährt in 2 Stunden 30 km. Wie weit kommt er in 3 Stunden bei gleichem Tempo?'],['Dezimalzahlen dividieren','Berechne 45 : 0,75.']],
+h:['Sachwissen aus Physik und Alltag (Tacho, Waage)'],
+f:['km/h und m/s mit dem Faktor 1000 statt 3,6 umgerechnet','Durchschnittsgeschwindigkeit als Mittelwert der Einzelgeschwindigkeiten','Dichte mit Masse verwechselt („schwer heißt dicht“)'],
+sg:'Einheiten werden beim Rechnen weggelassen; Ergebnisse wie 400 km/h für einen Radfahrer werden nicht hinterfragt.',
+w:'Einheiten mitschreiben, Weg-Zeit-Tabellen, Stützpunktwerte (Fußgänger ≈ 5 km/h).',
+g:'Grundlegend: Geschwindigkeit aus Weg und Zeit berechnen, Einheiten in einfachen Fällen umrechnen. Erweitert: km/h und m/s umrechnen, Dichte, Formeln umstellen.'},
+{id:'g6',L:2,b:4,t:'Pyramide, Kegel, Kugel',n:'F/G',s:1,r:'3.2, S. 49; 3.3, S. 54',x:0,K:'K2 K5',v:'Sek II',
+k:'Volumen und Oberfläche von Pyramide (F), Kegel, Kugel, zusammengesetzten und Differenzkörpern (G); schiefe Körper mit dem Satz von Cavalieri (H).',
+u:[['Prisma und Zylinder (V = G · h)','Warum hat eine Pyramide ein Drittel des Volumens des passenden Prismas? (Umschüttversuch)'],['Satz des Pythagoras','Höhe einer Seitenfläche einer quadratischen Pyramide mit a = 6, h = 4?'],['Potenzen','r = 3 cm: r² und r³?']],
+h:['Schrägbilder'],
+f:['Körperhöhe und Seitenhöhe verwechselt','Faktor 1/3 vergessen'],
+sg:'Unsicherheit bei Hilfsdreiecken im Körper.',
+w:'Pythagoras in Körpern, Schrägbilder.'},
+{id:'g7',L:2,b:4,t:'Trigonometrie',n:'G',s:1,r:'3.2, S. 49',x:0,K:'K2 K3 K5',v:'Sek II (trigonometrische Funktionen)',
+k:'Sinus, Kosinus, Tangens im rechtwinkligen Dreieck; beliebige Dreiecke durch Zerlegung, Sinussatz und Kosinussatz für Seiten (G); Kosinussatz auch für Winkel (H).',
+u:[['Ähnlichkeit: gleiche Winkel, gleiche Verhältnisse','Zwei rechtwinklige Dreiecke mit 30°-Winkel, Hypotenuse 4 bzw. 10: Vergleiche Gegenkathete durch Hypotenuse.'],['Satz des Pythagoras','Katheten 5 und 12: Hypotenuse?'],['Gleichungen umformen','sin 35° = 4/x – nach x auflösen.']],
+h:['Winkel messen und konstruieren'],
+f:['Gegen- und Ankathete zum falschen Winkel bestimmt','Taschenrechner im Bogenmaß','sin als Zahl ohne Verhältnisbedeutung'],
+sg:'Kann nicht begründen, warum sin 30° nicht von der Dreiecksgröße abhängt.',
+w:'Ähnliche Dreiecke messen, Verhältnisse tabellieren.'},
+
+{id:'r1',L:3,b:0,t:'Figuren, Körper, Lagebeziehungen',n:'A/B',s:1,r:'3.3, S. 50–51',x:1,K:'K4 K6',v:'3/4',
+k:'Ebene Figuren und Körper erkennen, benennen, beschreiben; Lagebeziehungen nutzen.',
+u:[['Raumlage-Begriffe','Lege den roten Würfel links neben den blauen und hinter den gelben.'],['Visuelles Unterscheiden','Finde alle Dreiecke in diesem Bild, auch gedrehte.']],
+h:['Bauen mit Bausteinen'],
+f:['Gedrehtes Quadrat gilt nicht als Quadrat','Figur nur als Prototyp erkannt'],
+sg:'Figuren werden nur in Standardlage erkannt.',
+w:'Figuren in vielen Lagen sortieren, Fühlsack.'},
+{id:'r2',L:3,b:1,t:'Symmetrie & Würfelgebäude',n:'B/C',s:1,r:'3.3, S. 50–51',x:0,K:'K4 K5',v:'5/6 (Abbildungen)',
+k:'Achsensymmetrie erkennen und herstellen (B); Würfelbauten, Baupläne, Ansichten, Würfel- und Quadernetze; Spiegeln, Verschieben, Drehen; Vergrößern und Verkleinern auf Rasterpapier (C).',
+u:[['Figuren und Lagebeziehungen','Ergänze die Figur auf Gitterpapier zur achsensymmetrischen Figur.'],['Räumliche Vorstellung','Baue nach diesem Bauplan (Zahlen = Anzahl Würfel).']],
+h:['Faltschnitte, Spiegelexperimente'],
+f:['Spiegeln wie Verschieben','Schräge Achsen ignoriert'],
+sg:'Probleme bei schräger Spiegelachse; Würfelnetze werden nicht erkannt.',
+w:'Spiegelexperimente, Würfelnetze falten.'},
+{id:'r3',L:3,b:2,t:'Winkel, Koordinaten, Winkelsätze',n:'D',s:1,r:'3.3, S. 52–53; 3.2, S. 46',x:1,K:'K5',v:'7/8 (Dreiecke), 7/8 (Funktionsgraphen)',
+k:'Winkel schätzen, messen, zeichnen; Winkel und Dreiecke systematisieren; Scheitel-, Neben-, Stufenwinkel und Innenwinkel im Dreieck für Begründungen nutzen; Koordinatensystem (1. Quadrant); Kongruenzabbildungen.',
+u:[['Symmetrie und Lagebeziehungen','Zeichne mit dem Geodreieck zu g eine Parallele durch P.'],['Messen mit Einheiten','Miss die Winkel im Dreieck. Was fällt dir an der Summe auf?']],
+h:['Uhrzeiten als Drehwinkel'],
+f:['Falsche Skala am Geodreieck (130° statt 50°)','Winkelgröße hängt von Schenkellänge ab','Koordinaten (x|y) vertauscht'],
+sg:'Grob falsche Winkelschätzungen; vertauschte Koordinaten.',
+w:'Erst schätzen, dann messen; Koordinatenspiele.'},
+{id:'r4',L:3,b:3,t:'Dreiecke & Kongruenz',n:'E',s:1,r:'3.3, S. 52–53',x:0,K:'K1 K5 K6',v:'9/10 (Beweise)',
+k:'Dreiecke nach den Kongruenzsätzen konstruieren; Lösbarkeit (Dreiecksungleichung); Höhen, Seitenhalbierende, Mittelsenkrechten; Innenwinkelsumme von Vielecken; Satz des Thales; kongruente Figuren erkennen.',
+u:[['Winkel messen und zeichnen','Konstruiere ein Dreieck mit a = 5 cm, b = 4 cm, γ = 60°.'],['Umgang mit Zirkel und Geodreieck','Konstruiere die Mittelsenkrechte von AB.']],
+h:['Konstruktionen beschreiben (K6)'],
+f:['Drei Winkel legen ein Dreieck eindeutig fest','Konstruktionsbeschreibung fehlt'],
+sg:'Kann nicht begründen, warum eine Konstruktion eindeutig ist.',
+w:'Dynamische Geometrie (z. B. GeoGebra) für Kongruenzsätze.',
+g:'Grundlegend: Konstruktion nach Anleitung, besondere Linien. Erweitert: Lösbarkeit begründen, Satz des Thales nutzen.'},
+{id:'r5',L:3,b:3,t:'Satz des Pythagoras',n:'E',s:1,r:'3.2, S. 47; 3.3, S. 52, 54',x:1,K:'K1 K2 K5',v:'9/10 (Körper, Trigonometrie, Konstruktion G, Begründung H)',
+k:'Satz und Umkehrung anwenden; Streckenlängen berechnen, auch in Körpern und im Koordinatensystem; Beweisideen (G/H).',
+u:[['Flächeninhalt von Quadraten','Fläche eines Quadrats mit 7 cm Seite? Seite eines Quadrats mit 49 cm²?'],['Quadrieren und Wurzelziehen','√(6² + 8²) = ?'],['Hypotenuse erkennen','Markiere die Hypotenuse in drei verschieden gedrehten Dreiecken.']],
+h:['Gleichungen umformen (Kathete gesucht)'],
+f:['a² + b² = c² unabhängig von der Lage der Hypotenuse','√(a² + b²) = a + b'],
+sg:'Kathete wird wie Hypotenuse berechnet; zu kurze Hypotenuse wird nicht hinterfragt.',
+w:'Quadrate über den Seiten legen (Puzzlebeweis), Quadratzahlen.',
+g:'Grundlegend: Hypotenuse und Kathete in Standardlage. Erweitert: Umkehrung, Körper, Koordinaten, Beweisidee.'},
+{id:'r6',L:3,b:3,t:'Ähnlichkeit & Maßstab',n:'E',s:1,r:'3.3, S. 53; 3.2, S. 46–47',x:0,K:'K3 K4',v:'9/10 (Trigonometrie, Begründungen H)',
+k:'Ähnlichkeitsabbildungen, Längenverhältnisse, maßstäbliches Vergrößern und Verkleinern; Strahlensatz-Ideen als didaktische Ergänzung (im RLP nicht namentlich genannt).',
+u:[['Proportionale Zuordnung','Karte 1 : 25 000, Strecke 4 cm. Wie lang in Wirklichkeit?'],['Brüche als Verhältnisse','Vergrößere ein Dreieck mit dem Faktor 3/2.'],['Winkel','Bleiben die Winkel beim Vergrößern gleich? Prüfe durch Messen.']],
+h:['Koordinatensystem'],
+f:['Flächen wachsen mit k statt mit k²','„Ähnlich“ als „sieht ähnlich aus“'],
+sg:'Fehler bei Maßstabsaufgaben mit Flächen.',
+w:'Kopien vergrößern, messen und vergleichen.',
+g:'Grundlegend: Maßstab, Vergrößern und Verkleinern. Erweitert: Längenverhältnisse begründen; zentrische Streckung und Flächenänderung mit k² als didaktische Ergänzung.'},
+
+{id:'f1',L:4,b:0,t:'Muster & Gleichheit',n:'A/B',s:1,r:'3.4, S. 56–57',x:1,K:'K1 K6',v:'3/4',
+k:'Zahl- und Figurenmuster erkennen, fortsetzen, beschreiben; Gleichheitszeichen als „ist gleich viel wie“.',
+u:[['Zahlvorstellung','Setze fort: 2, 5, 8, 11, … Wie heißt die Regel?'],['Relationaler Gleichheitsbegriff','3 + 4 = ☐ + 5: Was gehört ins Kästchen?']],
+h:['Musterfolgen legen'],
+f:['Gleichheitszeichen als „jetzt kommt das Ergebnis“ (3 + 4 = 7 + 5 = 12)'],
+sg:'Trägt bei 3 + 4 = ☐ + 5 die 7 ein.',
+w:'Waagemodell, Gleichungen mit Material.'},
+{id:'f2',L:4,b:1,t:'Platzhalter & Tabellen',n:'C',s:1,r:'3.4, S. 56–57',x:0,K:'K2 K4',v:'5/6',
+k:'Gleichungen mit Platzhaltern lösen (Probieren, Rückwärtsarbeiten), Terme vergleichen, Operatorschreibweise (Pfeile); Zuordnungen in Tabellen; Größen im Sinne direkter Proportionalität vervielfachen.',
+u:[['Umkehroperationen','☐ · 6 = 42; 85 − ☐ = 37'],['Relationaler Gleichheitsbegriff','Stimmt 12 + 9 = 10 + 11? Begründe ohne zu rechnen.']],
+h:['Tabellen lesen'],
+f:['Lösung geraten, nicht geprüft','Tabelle nur zeilenweise gelesen'],
+sg:'Keine Probe; Umkehraufgabe unbekannt.',
+w:'Rechenketten vorwärts und rückwärts.'},
+{id:'f3',L:4,b:2,t:'Proportionale Zuordnungen',n:'D/E',s:1,r:'3.4, S. 59',x:1,K:'K3 K4',v:'7/8 (Prozent, lineare Funktionen, Maßstab)',
+k:'Zuordnungen in Tabelle, Graph und Text; direkte Proportionalität erkennen, Dreisatz; antiproportionale Zuordnung (E).',
+u:[['Multiplikation, Division, Brüche','3 Hefte kosten 4,50 €. Was kosten 7 Hefte?'],['Koordinatensystem','Trage (1|3), (2|6), (4|12) ein. Was fällt auf?']],
+h:['Sachrechnen mit Größen'],
+f:['Jede „Je mehr, desto mehr“-Zuordnung gilt als proportional','Additiv statt multiplikativ gedacht (3 → 6, also 5 → 8)'],
+sg:'Dreisatz wird auch bei antiproportionalen Situationen (Arbeiter, Zeit) angewendet.',
+w:'Tabellen mit Faktor-Pfeilen, Quotientengleichheit prüfen.'},
+{id:'f4',L:4,b:3,t:'Variablen & Terme',n:'D/E/F',s:1,r:'3.4, S. 58',x:1,K:'K1 K4 K5',v:'9/10 (binomische Formeln, quadratische Terme)',
+k:'Variable als Platzhalter (D) und als Parameter (E); Terme aufstellen und interpretieren; Umformen mit Kommutativ- und Assoziativgesetz (E); Ausmultiplizieren mit dem Distributivgesetz (F).',
+u:[['Rechengesetze','Rechne geschickt: 7 · 98. Welches Gesetz nutzt du?'],['Rationale Zahlen','Berechne −3 · (−4) und −3 · 5.'],['Muster beschreiben','Streichholzmuster: Wie viele Hölzer braucht Figur n?']],
+h:['Umfangs- und Flächenformeln als Terme'],
+f:['2a + 3b = 5ab','Variable als Abkürzung („a = Äpfel“)','3x² = (3x)²'],
+sg:'Kann zu einem Term keine Situation erfinden; fasst ungleichartige Terme zusammen.',
+w:'Rechengesetze an Zahlen, Termwert-Tabellen, algebraische Muster.',
+g:'Stufe E: Terme aufstellen, Termwerte berechnen, zusammenfassen. Stufe F: Ausmultiplizieren mit dem Distributivgesetz. Binomische Formeln erst auf Stufe G.'},
+{id:'f5',L:4,b:3,t:'Lineare Gleichungen',n:'E/F',s:1,r:'3.4, S. 58',x:1,K:'K2 K3 K5',v:'9/10 (Gleichungssysteme, quadratische Gleichungen)',
+k:'Lineare Gleichungen durch Probieren, grafisch und mit Äquivalenzumformungen lösen, Probe; Verhältnisgleichungen, Formeln umstellen (E); Gleichungen mit Klammern (F).',
+u:[['Terme vereinfachen','3x + 5 − x + 2 = ?'],['Umkehroperationen, Waagemodell','4x + 3 = 23: Erkläre am Waagebild.'],['Rationale Zahlen','−2x = 9; x = ?']],
+h:['Textaufgaben strukturieren'],
+f:['Umformung nur auf einer Seite','„Rüberbringen“ ohne Vorzeichenwechsel','Division durch eine Variable'],
+sg:'Kein Unterschied zwischen „Term vereinfachen“ und „Gleichung lösen“; keine Probe.',
+w:'Waagemodell, Rückwärtsrechnen, Termumformungen.',
+g:'Stufe E: ax + b = c, Variablen auf beiden Seiten, Verhältnisgleichungen. Stufe F: Gleichungen mit Klammern, Sachprobleme mehrschrittig modellieren.'},
+{id:'f6',L:4,b:3,t:'Lineare Funktionen',n:'F',s:1,r:'3.4, S. 59',x:1,K:'K3 K4 K7',v:'9/10 (quadratisch, exponentiell, Gleichungssysteme)',
+k:'y = mx + b; Steigung, y-Achsenabschnitt, Nullstelle; Darstellungswechsel Text – Tabelle – Graph – Gleichung.',
+u:[['Proportionale Zuordnung','Ist y = 2x + 1 proportional? Begründe mit einer Tabelle.'],['Koordinatensystem mit negativen Zahlen','Zeichne (−2|3) und (1|−1).'],['Lineare Gleichungen lösen','Für welches x gilt 3x − 6 = 0?']],
+h:['Steigung im Alltag (Gefälle in %)'],
+f:['Graph als Bild einer Landschaft','m und b verwechselt','Steigung als Δx/Δy'],
+sg:'Kann aus dem Graphen keine Gleichung ablesen.',
+w:'Steigungsdreieck, Tabellen mit konstanten Differenzen.',
+g:'Niveau F: am Gymnasium in der Regel Kl. 8, grundlegend eher Kl. 9. In 7/8 grundlegend: proportionale Funktionen (E) als Vorstufe.'},
+{id:'f7',L:4,b:3,t:'Lineare Gleichungs­systeme',n:'F/G',s:1,r:'3.4, S. 58, 60–61',x:0,K:'K2 K3',v:'9/10 (rechnerische Verfahren G, drei Variablen H)',
+k:'Zwei Gleichungen mit zwei Variablen grafisch und durch Probieren (F), rechnerisch mit Gleichsetzungs-, Einsetzungs-, Additionsverfahren (G); Lösbarkeit; Schnittpunkte.',
+u:[['Lineare Gleichungen umformen','Löse 2x + y = 7 nach y auf.'],['Lineare Funktionen','Wo schneiden sich y = 2x − 1 und y = −x + 5?'],['Terme mit zwei Variablen','Setze y = 3 in 4x − 2y = 6 ein.']],
+h:['Sachkontexte wie Tarifvergleiche'],
+f:['Nur eine Variable bestimmt','Lösung als Zahl statt Zahlenpaar','Vorzeichenfehler im Additionsverfahren'],
+sg:'Schnittpunkt wird im Sachkontext nicht gedeutet.',
+w:'Tarifvergleich grafisch, Einsetzen üben.',
+g:'F (grafisch, Probieren): Gymnasium Kl. 8. G (rechnerisch): Kl. 9/10. Grundlegend insgesamt erst 9/10.'},
+{id:'f8',L:4,b:4,t:'Quadratische Funktionen & Gleichungen',n:'G/H',s:1,r:'3.4, S. 60–61',x:0,K:'K2 K4 K7',v:'Sek II',
+k:'Scheitelpunktform y = a(x + d)² + e, binomische Formeln, quadratische Gleichungen lösen (G); allgemeine Form, Linearfaktoren, quadratische Ergänzung (H).',
+u:[['Parameter linearer Funktionen deuten','Was bewirkt b in y = 2x + b?'],['Binomische Formeln','(x − 3)² ausmultiplizieren.'],['Wurzeln','x² = 20: alle Lösungen?']],
+h:['Funktionsplotter'],
+f:['x² = 9 hat nur x = 3','Verschiebung in die falsche Richtung bei (x + 2)²','(a + b)² = a² + b²'],
+sg:'Fehler beim Ausmultiplizieren; Scheitel falsch abgelesen.',
+w:'Binomische Formeln, Quadrat und Wurzel, Parameter mit Schiebereglern.'},
+{id:'f9',L:4,b:4,t:'Exponentielles Wachstum',n:'G/H',s:1,r:'3.4, S. 60–61; 3.1, S. 43',x:0,K:'K3 K7',v:'Sek II',
+k:'y = a · bˣ (G); Wachstums- und Zerfallsprozesse modellieren; y = a · bˣ + c und Exponentialgleichungen mit Logarithmus (H). Zinseszins als didaktischer Kontext.',
+u:[['Wachstumsfaktor aus der Prozentrechnung','Ein Preis steigt um 4 %. Mit welchem Faktor multiplizierst du?'],['Potenzen','1,05³ = ? Was bedeutet das im Sachkontext?'],['Lineares Wachstum als Kontrast','Wächst y = 2x + 3 oder y = 3 · 2ˣ schneller? Tabelle bis x = 6.']],
+h:['Tabellenkalkulation (K7)'],
+f:['+4 % pro Jahr ergibt +40 % in 10 Jahren','Faktor 0,04 statt 1,04'],
+sg:'Zinseszins wird linear gerechnet.',
+w:'Wachstumsfaktor q = 1 + p %, Tabellen mit Quotienten.'},
+{id:'f10',L:4,b:4,t:'Trigonometrische Funktionen',n:'G/H',s:1,r:'3.4, S. 61; 3.2, S. 48',x:0,K:'K3 K4 K7',v:'Sek II',
+k:'Sinusfunktion y = a · sin(b · x) darstellen, Parameter und Periodizität deuten (G); y = a · sin(b · x + c) + d (H); Winkel im Grad- und Bogenmaß, Zusammenhang am Einheitskreis (H).',
+u:[['Sinus und Kosinus im rechtwinkligen Dreieck','Bestimme sin 30°, sin 45° und sin 60° mit dem Taschenrechner und deute die Werte am Dreieck.'],['Parameter von Funktionen deuten','Wie verändert der Faktor a den Graphen von y = a · x²?'],['Funktionsgraphen zeichnen und ablesen','Zeichne y = 0,5x² für −3 ≤ x ≤ 3.']],
+h:['Periodische Vorgänge im Alltag (Riesenrad, Gezeiten)'],
+f:['Taschenrechner im falschen Winkelmodus','Periode und Amplitude verwechselt','sin(2x) als 2 · sin x gedeutet'],
+sg:'Kann die Höhe einer Riesenradkabine nicht als Funktion der Zeit skizzieren.',
+w:'Einheitskreis mit dynamischer Geometrie, Parameter mit Schiebereglern.'},
+
+{id:'d1',L:5,b:0,t:'Daten sammeln & darstellen',n:'A/B',s:1,r:'3.5, S. 62',x:0,K:'K4',v:'3/4, 5/6',
+k:'Daten aus dem Lebensumfeld mit Strichlisten erheben, in Tabellen und einfachen Diagrammen darstellen.',
+u:[['Zählen und Bündeln (Fünferbündel)','Lies diese Strichliste ab.'],['Vergleichen','Welche Lieblingsfrucht wurde am häufigsten gewählt?']],
+h:['Bildliche Darstellungen'],
+f:['Säulen ungleich breit','Skala nicht gleichmäßig'],
+sg:'Diagramme ohne Achsenbeschriftung.',
+w:'Klassenumfragen, Säulendiagramme legen.'},
+{id:'d2',L:5,b:1,t:'Zufall: sicher, möglich, unmöglich',n:'B/C',s:1,r:'3.5, S. 63',x:0,K:'K1 K6',v:'5/6',
+k:'Experimente mit Würfel und Münze, Ergebnisse als sicher, möglich, unmöglich beschreiben (B); einfache Zufallsexperimente auswerten, absolute Häufigkeiten und Gewinnchancen vergleichen (C).',
+u:[['Daten sammeln','Würfle 20-mal und notiere in einer Strichliste.'],['Vergleichssprache','Ist eine 6 oder eine gerade Zahl wahrscheinlicher?']],
+h:['Spiele'],
+f:['„Die 6 ist schwerer zu würfeln“','Nach dreimal Kopf „muss“ Zahl kommen'],
+sg:'Begründet mit Glück statt mit der Anzahl der Möglichkeiten.',
+w:'Glücksräder, Experimente mit vielen Wiederholungen.'},
+{id:'d3',L:5,b:2,t:'Diagramme & Kennwerte',n:'C/D',s:1,r:'3.5, S. 62',x:0,K:'K1 K4',v:'7/8 (Mittelwerte, Kreisdiagramm, Boxplot)',
+k:'Daten ordnen und in Tabellen, Säulen- und Balkendiagrammen darstellen; häufigster und seltenster Wert (C); Messwerte erfassen, Minimum, Maximum, Spannweite (D).',
+u:[['Dezimalzahlen ordnen','Sprungweiten 1,45 m; 1,6 m; 1,52 m: Spannweite?'],['Diagramme lesen','Welcher Wert kommt im Säulendiagramm am häufigsten vor?']],
+h:['Tabellenkalkulation'],
+f:['Säulen ungleich breit oder Skala ungleichmäßig','Spannweite als größter Wert statt Differenz'],
+sg:'Kennwerte werden ohne Sortieren bestimmt.',
+w:'Klassendaten erheben, sortieren, darstellen.'},
+{id:'d4',L:5,b:2,t:'Relative Häufigkeit',n:'D',s:1,r:'3.5, S. 63',x:1,K:'K3 K4',v:'7/8 (Laplace)',
+k:'Relative Häufigkeiten als Bruch, Dezimalzahl, Prozent; Wahrscheinlichkeiten aus langen Versuchsreihen schätzen.',
+u:[['Brüche und Anteile','12 von 50 Würfen waren Sechsen: Anteil als Bruch, Dezimalzahl, Prozent.'],['Zufallsbegriff','Ist ein einzelner Münzwurf vorhersagbar? Und 1000 Würfe?']],
+h:['Simulationen'],
+f:['Kleine Stichproben werden überbewertet'],
+sg:'Verwechselt absolute und relative Häufigkeit.',
+w:'Würfelexperimente als Klassenserie sammeln.'},
+{id:'d5',L:5,b:3,t:'Laplace & Baumdiagramm',n:'E',s:1,r:'3.5, S. 65',x:0,K:'K2 K3 K4',v:'9/10 (mehrstufige Experimente, Pfadregeln)',
+k:'Laplace-Wahrscheinlichkeit, Summenregel, empirisches Gesetz der großen Zahlen; kombinatorische Fragen mit Baumdiagrammen vollständig lösen.',
+u:[['Relative Häufigkeit','Warum nähert sich der Anteil der Sechsen bei vielen Würfen 1/6?'],['Brüche addieren und multiplizieren','1/6 + 1/3 = ?; 1/2 · 1/3 = ?'],['Systematisches Zählen','Wie viele zweistellige Zahlen kann man aus 1, 2, 3 bilden?']],
+h:['Vorgegebene Baumdiagramme aus Stufe C'],
+f:['Augensumme 7 so wahrscheinlich wie 2','Laplace bei nicht gleich wahrscheinlichen Ergebnissen'],
+sg:'Ergebnismengen sind unvollständig.',
+w:'Systematisches Auflisten, Bäume zeichnen.',
+g:'Grundlegend: Laplace bei einstufigen Experimenten. Erweitert: Baumdiagramme, Summenregel, vollständige Kombinatorik.'},
+{id:'d6',L:5,b:3,t:'Mittelwerte, Kreisdiagramm, Boxplot',n:'E/F',s:1,r:'3.5, S. 64',x:0,K:'K1 K4 K7',v:'9/10 (Manipulationen erkennen G), Sek II',
+k:'Arithmetisches Mittel, Median, Modalwert; Kreisdiagramme, Prozentangaben (E); Boxplots, Histogramme, Tabellenkalkulation (F); Diagramme kritisch bewerten.',
+u:[['Division, Dezimalzahlen','Mittelwert von 4, 7, 7, 10?'],['Anteile und Prozent','25 % der Klasse: wie viel Grad im Kreisdiagramm?'],['Kennwerte aus Stufe D','Daten 2, 3, 3, 8, 30: Spannweite? Was verzerrt den Mittelwert?']],
+h:['Tabellenkalkulation'],
+f:['Mittelwert muss ein Datenwert sein','Median ohne Sortieren','Boxbreite als Anzahl gedeutet'],
+sg:'Boxplots zweier Gruppen werden nicht verglichen; Ausreißer verzerren unbemerkt den Mittelwert.',
+w:'Daten sortieren, Mittelwert als Ausgleichen, Median-Aufgaben.',
+g:'Stufe E: Mittelwert, Median, Modalwert, Kreisdiagramm. Stufe F: Boxplot und Histogramm, Tabellenkalkulation.'},
+{id:'d7',L:5,b:4,t:'Mehrstufige Zufalls­experimente',n:'G/H',s:1,r:'3.5, S. 65',x:0,K:'K2 K3 K4',v:'Sek II',
+k:'Pfadregeln, Vierfeldertafel, bedingte Wahrscheinlichkeit, Urnenmodell (G); Fakultät, Binomialkoeffizient (H).',
+u:[['Baumdiagramm und Laplace','Zweimal würfeln: Wahrscheinlichkeit für zwei Sechsen?'],['Bruchrechnen','2/5 · 1/4 + 3/5 · 2/4 = ?'],['Anteile von Anteilen','20 % von 30 %: wie viel Prozent vom Ganzen?']],
+h:['Vierfeldertafel aus Daten'],
+f:['Pfade addiert statt multipliziert','„Ohne Zurücklegen“ übersehen','P(A|B) mit P(B|A) verwechselt'],
+sg:'Fehler bei den Pfadregeln.',
+w:'Bäume mit absoluten Häufigkeiten statt Brüchen.'}
+];
+
+/* Suchbegriffe je Station: überwiegend Wortlaut RLP Kap. 3, ergänzt um gängige Unterrichtsbegriffe */
+const KW={
+z1:'Zahlen bis 20, Zahlen bis 100, Zählen, Mengenbilder, Anzahl, Zahlzerlegung, Zwanzigerfeld, Hunderterfeld, Zahlenstrahl, Teil-Ganzes',
+z3:'Addition, Subtraktion, Multiplikation, Division, Plus, Minus, Malnehmen, Teilen, Rechengeschichte, Tauschaufgabe, Umkehraufgabe, Aufteilen, Verteilen, Kernaufgaben, Verdoppeln, Halbieren, Kopfrechnen, Rechenstrategien',
+z2:'Stellenwert, Stellenwerttafel, Bündeln, Entbündeln, Zehner, Hunderter, Tausender, Million, Runden, große Zahlen, Zahlen ordnen',
+z4:'Einmaleins, 1x1, kleines Einmaleins, schriftliche Addition, schriftliche Subtraktion, schriftliche Multiplikation, schriftliche Division, halbschriftlich, Überschlag, Punkt vor Strich, Klammerregeln, Rechengesetze, Distributivgesetz',
+z10:'Teilbarkeit, Teilbarkeitsregeln, Teiler, Vielfache, ggT, kgV, gemeinsame Teiler, Primzahlen, Quersumme, Sieb des Eratosthenes',
+z5:'Bruch, Brüche, gemeine Brüche, Bruchrechnung, Anteile, Bruchstreifen, Kürzen, Erweitern, gleichnamig, Hauptnenner, gemischte Zahlen, Kehrwert, Bruch als Operator, gebrochene Zahlen',
+z6:'Dezimalzahlen, Dezimalbrüche, Kommazahlen, Zehntel, Hundertstel, periodische Dezimalzahlen, Runden von Dezimalzahlen',
+z7:'negative Zahlen, ganze Zahlen, rationale Zahlen, Zahlengerade, Betrag, Gegenzahl, Vorzeichen, Vorzeichenregeln, Temperatur, Kontostand',
+z8:'Prozent, Prozentrechnung, Grundwert, Prozentwert, Prozentsatz, Prozentstreifen, Rabatt, Zinsen, Zinsrechnung, Mehrwertsteuer',
+z9:'Potenzen, Zehnerpotenzen, Quadratwurzel, Kubikwurzel, Wurzeln, irrationale Zahlen, reelle Zahlen, Potenzgesetze, wissenschaftliche Schreibweise, Logarithmus, Pi',
+g1:'Längen, Geld, Zeit, Messen, Größen vergleichen, Lineal, Uhrzeit, Stützpunktvorstellung, Euro, Cent',
+g2:'Einheiten, Einheiten umrechnen, Masse, Gewicht, Hohlmaße, Liter, Zeitspannen, Sachaufgaben, Sachrechnen, Umfang',
+g3:'Flächeninhalt, Fläche, Volumen, Rauminhalt, Rechteck, Quader, Würfel, Oberflächeninhalt, Flächeneinheiten, Volumeneinheiten, Gradmaß',
+g4:'Kreis, Kreisfläche, Kreisumfang, Kreisteile, Kreisausschnitt, Pi, Parallelogramm, Dreiecksfläche, Trapez, Vielecke, Umfang, Grundseite mal Höhe',
+g5:'Prisma, Prismen, Zylinder, Kreiszylinder, Körpernetz, Netze, Oberflächeninhalt, Volumen, Grundfläche mal Höhe, Schrägbild',
+g8:'Geschwindigkeit, Dichte, km/h, m/s, zusammengesetzte Größen, Weg, Zeit, Tempo',
+g6:'Pyramide, Kegel, Kugel, zusammengesetzte Körper, Cavalieri, Mantelfläche, Körperberechnung',
+g7:'Trigonometrie, Sinus, Kosinus, Tangens, Sinussatz, Kosinussatz, Ankathete, Gegenkathete, Winkelberechnung',
+r1:'ebene Figuren, Körper, Dreieck, Viereck, Würfel, Quader, Kugel, Lagebeziehungen, Formen erkennen',
+r2:'Symmetrie, Achsensymmetrie, Spiegeln, Verschieben, Drehen, Würfelgebäude, Würfelbauten, Baupläne, Ansichten, Würfelnetz, Vergrößern, Verkleinern, Rasterpapier',
+r3:'Winkel, Winkelarten, Geodreieck, Scheitelwinkel, Nebenwinkel, Stufenwinkel, Wechselwinkel, Winkelsumme, Koordinatensystem, Koordinaten, parallel, senkrecht, Kongruenzabbildungen',
+r4:'Dreieck, Dreieckskonstruktion, Kongruenz, Kongruenzsätze, sss, sws, wsw, ssw, Höhen, Seitenhalbierende, Mittelsenkrechte, Winkelhalbierende, Umkreis, Inkreis, Satz des Thales, Thaleskreis, Dreiecksungleichung, Konstruieren',
+r5:'Pythagoras, Satz des Pythagoras, Hypotenuse, Kathete, rechtwinkliges Dreieck, Umkehrung des Pythagoras, Raumdiagonale, Abstand im Koordinatensystem',
+r6:'Ähnlichkeit, ähnliche Figuren, Maßstab, Vergrößern, Verkleinern, zentrische Streckung, Streckfaktor, Strahlensatz, Längenverhältnisse',
+f1:'Muster, Zahlenmuster, Folgen, Gleichheitszeichen, Relationszeichen, größer, kleiner, Gleichheit',
+f2:'Platzhalter, Platzhalteraufgaben, Probieren, Rückwärtsarbeiten, Tabellen, Operatorschreibweise, Rechenpfeile, Zuordnungen',
+f3:'Zuordnung, Zuordnungen, proportional, antiproportional, indirekt proportional, Dreisatz, Quotientengleichheit, Produktgleichheit, Proportionalitätsfaktor',
+f4:'Variable, Variablen, Term, Terme, Termumformung, Zusammenfassen, Ausmultiplizieren, Ausklammern, Distributivgesetz, Klammern auflösen, Formeln',
+f5:'Gleichung, lineare Gleichungen, Äquivalenzumformung, Waagemodell, Probe, Verhältnisgleichung, Formeln umstellen, Textgleichung',
+f6:'lineare Funktion, Gerade, Steigung, Steigungsdreieck, y-Achsenabschnitt, Nullstelle, y = mx + b, Funktionsgleichung, proportionale Funktion, Funktion',
+f7:'Gleichungssystem, lineares Gleichungssystem, LGS, zwei Variablen, Gleichsetzungsverfahren, Einsetzungsverfahren, Additionsverfahren, Schnittpunkt, Tarifvergleich',
+f8:'quadratische Funktion, Parabel, Normalparabel, Scheitelpunkt, Scheitelpunktform, quadratische Gleichung, pq-Formel, Lösungsformel, quadratische Ergänzung, binomische Formeln, Linearfaktoren',
+f9:'exponentielles Wachstum, Exponentialfunktion, Wachstum, Zerfall, Zinseszins, Wachstumsfaktor, Halbwertszeit, Verdopplungszeit, Logarithmus',
+f10:'trigonometrische Funktionen, Sinusfunktion, Sinuskurve, Kosinusfunktion, Periode, Periodizität, Amplitude, Bogenmaß, Einheitskreis',
+d1:'Daten, Strichliste, Umfrage, Tabelle, Bilddiagramm, Säulendiagramm, Daten sammeln',
+d2:'Zufall, sicher, möglich, unmöglich, wahrscheinlich, Würfel, Münze, Glücksrad, Gewinnchancen, Zufallsexperiment',
+d3:'Diagramme, Säulendiagramm, Balkendiagramm, Minimum, Maximum, Spannweite, häufigster Wert, Kennwerte, Messwerte',
+d4:'relative Häufigkeit, absolute Häufigkeit, Versuchsreihe, Gesetz der großen Zahlen, Wahrscheinlichkeit schätzen, Simulation',
+d5:'Laplace, Wahrscheinlichkeit, Baumdiagramm, Ergebnismenge, Ereignis, Summenregel, Kombinatorik, Zählprinzip',
+d6:'Mittelwert, arithmetisches Mittel, Durchschnitt, Median, Zentralwert, Modalwert, Kreisdiagramm, Boxplot, Quartile, Histogramm, Tabellenkalkulation, Statistik',
+d7:'mehrstufige Zufallsexperimente, Pfadregeln, Produktregel, Vierfeldertafel, bedingte Wahrscheinlichkeit, Urnenmodell, ohne Zurücklegen, Fakultät, Binomialkoeffizient'
+};
+
+/* Kanten: von, nach, Begründung (warum gebraucht; wie weiterentwickelt) */
+const E=[
+['z1','z2','Jede Stelle bündelt die vorige: Wer Zehner nicht als Bündel sieht, kann Hunderter und Tausender nicht verstehen.'],
+['z1','z3','Rechnen ohne Abzählen braucht Zahlzerlegungen und Strukturen; die Zahlvorstellung wird zur Rechenstrategie.'],
+['z1','d1','Strichlisten sind gebündeltes Zählen; Zählen wird zum Erheben von Daten.'],
+['z2','z4','Schriftliche Verfahren rechnen stellenweise mit Übertrag; das Stellenwertsystem wird zum Algorithmus.'],
+['z3','z4','Das 1×1 entsteht aus Malaufgaben als Rechteckfeld; Vorstellung wird zu Automatisierung.'],
+['z2','z6','Dezimalzahlen setzen die Stellenwerttafel nach rechts fort (Zehntel, Hundertstel).'],
+['z2','g2','Einheiten umrechnen heißt Stellen verschieben (·10, ·100, ·1000).'],
+['z3','z5','Brüche entstehen aus Division als Verteilen; aus „3 : 4“ wird die Zahl 3/4.'],
+['z4','z10','Teilbarkeitsregeln und Primzahlen werden aus den Einmaleinsreihen gewonnen; das 1×1 wird zum Werkzeug für Zahlbeziehungen.'],
+['z10','z5','Kürzen, Erweitern und Hauptnenner brauchen gemeinsame Teiler und Vielfache.'],
+['z5','z6','Dezimalzahlen sind Zehnerbrüche; Umwandeln verbindet beide Darstellungen.'],
+['z5','z7','Rechnen in ℚ ist Bruchrechnen plus Vorzeichen; neu ist nur die Richtung auf der Zahlengerade.'],
+['z6','z7','Negative Dezimalzahlen werden mit denselben Stellenwertregeln geordnet und verrechnet.'],
+['z5','z8','Prozent ist ein Bruch mit Nenner 100; Anteile werden standardisiert und vergleichbar.'],
+['z6','z8','Prozentsätze werden als Dezimalfaktoren (0,85; 1,19) verrechnet.'],
+['z7','z9','Negative Exponenten und Vorzeichen in Potenzen setzen sicheres Rechnen in ℚ voraus.'],
+['z7','f4','Ab Stufe E werden Terme auch mit rationalen Zahlen aufgestellt; Vorzeichenregeln werden auf Variablen übertragen.'],
+['z7','f5','Äquivalenzumformungen erzeugen negative Zahlen (−2x = 9).'],
+['z3','f4','Rechengesetze (Distributivgesetz) aus der Arithmetik werden zu Regeln der Termumformung.'],
+['z3','g3','Flächeninhalt Rechteck = Zeilen mal Spalten: das Rechteckfeld der Multiplikation.'],
+['z8','f9','Der Wachstumsfaktor 1 + p % verbindet Prozentrechnung und Exponentialfunktion.'],
+['z8','d7','Vierfeldertafeln und bedingte Wahrscheinlichkeiten arbeiten mit Anteilen von Anteilen.'],
+['z9','f8','Quadratische Gleichungen werden mit Wurzeln gelöst, einschließlich negativer Lösung.'],
+['z9','f9','Exponentialfunktionen verallgemeinern Potenzen auf veränderliche Exponenten.'],
+['g1','g2','Aus direktem Messen wird Rechnen mit standardisierten Einheiten.'],
+['g1','r3','Winkelmessen überträgt die Idee „Einheit wiederholt anlegen“ auf Drehungen.'],
+['g2','g3','Flächen- und Volumeneinheiten werden aus Längeneinheiten aufgebaut (1 m² = 100 cm · 100 cm).'],
+['g2','f3','Sachrechnen mit Größen ist der erste Ort proportionaler Zusammenhänge (Menge – Preis).'],
+['g2','g8','Geschwindigkeit und Dichte verbinden zwei Größen; Einheiten wie km/h und g/cm³ werden aus bekannten Einheiten zusammengesetzt.'],
+['f3','g8','Bei gleichbleibender Geschwindigkeit ist der Weg proportional zur Zeit; der Quotient ist die Geschwindigkeit.'],
+['g8','f6','Im Weg-Zeit-Diagramm ist die Geschwindigkeit die Steigung; der Startpunkt ist der y-Achsenabschnitt.'],
+['g3','g4','Parallelogramm-, Dreiecks- und Kreisfläche werden durch Zerlegen in rechtecknahe Figuren hergeleitet.'],
+['g3','g5','V = G · h verallgemeinert das Quadervolumen auf beliebige Grundflächen.'],
+['g3','r5','Der Satz des Pythagoras ist eine Aussage über Quadratflächen.'],
+['g4','g5','Der Zylinder braucht die Kreisfläche als Grundfläche.'],
+['g5','g6','Pyramide und Kegel haben ein Drittel des Volumens von Prisma bzw. Zylinder.'],
+['r1','r2','Symmetrie setzt sicheres Erkennen von Figuren und Lagen voraus.'],
+['r2','r3','Drehen, Verschieben, Spiegeln werden präzisiert und mit Winkeln beschrieben.'],
+['r2','r6','Vergrößern und Verkleinern auf Rasterpapier (C) ist die anschauliche Vorstufe der Ähnlichkeit (E).'],
+['r3','r4','Dreieckskonstruktionen brauchen Winkelmessen und die Winkelsätze; Begründungen werden auf Kongruenz erweitert.'],
+['r3','r6','Ähnlichkeit wird über gleiche Winkel und Koordinaten (Streckung) erfasst.'],
+['r3','f6','Funktionsgraphen werden im Koordinatensystem gezeichnet und abgelesen.'],
+['r4','r5','Hypotenuse und Katheten werden im sicher konstruierten rechtwinkligen Dreieck benannt.'],
+['r5','g6','Höhen, Seitenhöhen und Mantellinien in Körpern werden über rechtwinklige Hilfsdreiecke berechnet.'],
+['r5','g7','Trigonometrie ergänzt den Satz des Pythagoras um Winkel; Seiten- und Winkelbeziehungen verbinden sich.'],
+['r5','z9','Pythagoras liefert Längen wie √2: Anlass für irrationale Zahlen.'],
+['r6','g7','Gleiche Winkel bedeuten gleiche Seitenverhältnisse; genau das definiert sin, cos, tan.'],
+['g7','f10','Die Sinusfunktion setzt das Seitenverhältnis im rechtwinkligen Dreieck über den Einheitskreis auf beliebige Winkel fort.'],
+['f1','f2','Aus dem relationalen Gleichheitszeichen werden Gleichungen mit Platzhaltern.'],
+['f2','f3','Tabellen mit Menge und Preis werden zu Zuordnungen mit Faktor.'],
+['f2','f4','Der Platzhalter wird zur Variablen.'],
+['f3','z8','Die Grundaufgaben der Prozentrechnung sind proportionale Zuordnungen (Dreisatz).'],
+['f3','g4','π ist der Proportionalitätsfaktor zwischen Durchmesser und Umfang.'],
+['f3','r6','Maßstab ist eine proportionale Zuordnung zwischen Bild und Wirklichkeit.'],
+['f3','f6','y = mx ist der Sonderfall der linearen Funktion mit b = 0.'],
+['f3','d6','Kreisdiagramme rechnen Anteile proportional in Winkel um.'],
+['z8','d6','Kreisdiagramme und relative Häufigkeiten werden in Prozent angegeben (E).'],
+['f4','f5','Gleichungen lösen heißt Terme auf beiden Seiten gleichwertig umformen.'],
+['f4','f8','Binomische Formeln und Ausklammern sind Termumformungen.'],
+['f5','f6','Die Nullstelle ist die Lösung einer linearen Gleichung.'],
+['f5','f7','Jede Gleichung eines Systems wird mit denselben Umformungen bearbeitet.'],
+['f5','g7','sin α = a/c muss wie eine Verhältnisgleichung nach der gesuchten Größe umgestellt werden.'],
+['f6','f7','Die Lösung eines Gleichungssystems ist der Schnittpunkt zweier Geraden.'],
+['f6','f8','Parameterdeutung (Verschieben, Strecken) wird von Geraden auf Parabeln übertragen.'],
+['f6','f9','Lineares Wachstum (konstante Differenzen) ist der Kontrast zu exponentiellem Wachstum (konstante Quotienten).'],
+['f8','f10','Die Parameterdeutung (Strecken, Verschieben) wird von Parabeln auf die Sinuskurve übertragen.'],
+['d1','d2','Ergebnisse von Zufallsexperimenten werden erhoben und dargestellt.'],
+['d1','d3','Aus gesammelten Daten werden geordnete Darstellungen und erste Kennwerte.'],
+['d2','d4','Die intuitive Chance wird über lange Versuchsreihen gemessen.'],
+['z5','d4','Relative Häufigkeiten sind Brüche (Anteil am Ganzen).'],
+['d3','d6','Spannweite, Minimum und Maximum werden um Mittelwerte und den Boxplot erweitert.'],
+['d4','d5','Die stabile relative Häufigkeit führt zur theoretischen Wahrscheinlichkeit (Laplace).'],
+['d5','d7','Baumdiagramme werden mit Pfadregeln zu mehrstufigen Experimenten ausgebaut.']
+];
+
+const C=[
+['Vom Zählen zur reellen Zahl',['z1','z2','z6','z7','z9']],
+['Bruch → Prozent → Wachstum',['z5','z6','z8','f9']],
+['Rechnen → Variable → Gleichungssystem',['f1','f2','f4','f5','f7']],
+['Zuordnung → Funktion',['f2','f3','f6','f8']],
+['Proportionalität → Wachstumsmodelle',['f3','f6','f9']],
+['Fläche → Kreis → Körper',['z3','g3','g4','g5','g6']],
+['Das rechtwinklige Dreieck',['r3','r4','r5','g7','f10']],
+['Maßstab → Ähnlichkeit → Trigonometrie',['f3','r6','g7']],
+['Daten → Kennwerte → Datenkritik',['z1','d1','d3','d6']],
+['Zufall → Wahrscheinlichkeit',['d2','d4','d5','d7']]
+];
+
+const BT=[
+['Zahlen bis 100 strukturiert erfassen und zerlegen; Plus und Minus mit Strategien.','Länge, Geld, Zeit vergleichen und messen.','Figuren und Körper erkennen, Lagebeziehungen.','Muster fortsetzen; Gleichheitszeichen als Beziehung.','Daten mit Strichlisten sammeln.'],
+['Zahlen bis 1 Million, 1×1 automatisiert, schriftliche Verfahren.','Einheiten umrechnen, Sachrechnen.','Symmetrie, Würfelgebäude, Netze.','Platzhaltergleichungen, Tabellen.','Sicher, möglich, unmöglich; Chancen vergleichen.'],
+['Teilbarkeit, Primzahlen, Brüche, Dezimalzahlen.','Rechteck und Quader, Einheiten, Winkelmaß.','Winkel, Winkelsätze, Koordinatensystem.','Proportionale Zuordnungen, Dreisatz.','Spannweite, relative Häufigkeit.'],
+['Rationale Zahlen, Prozent, Zinsen.','Dreieck, Parallelogramm, Kreis, Prismen, Zylinder, Geschwindigkeit und Dichte.','Kongruenz, Thales, Pythagoras, Ähnlichkeit.','Terme, lineare Gleichungen und Funktionen, Gleichungssysteme (F).','Mittelwerte, Laplace, Baumdiagramm, Boxplot.'],
+['Potenzen, Wurzeln, reelle Zahlen, Logarithmus (H).','Pyramide, Kegel, Kugel, Trigonometrie, Sinus- und Kosinussatz, Bogenmaß (H).','Begründen mit Kongruenz, Ähnlichkeit, Trigonometrie.','Quadratische, trigonometrische und Exponentialfunktionen; Gleichungssysteme rechnerisch.','Mehrstufige Experimente, bedingte Wahrscheinlichkeit, Datenkritik.']
+];
+
+const NV=[
+['Grundschule Berlin',[[1,2,'A, B (teils C)',1.5],[3,4,'C (teils D)',3.2],[5,5,'C–D',3.5],[6,6,'D (teils E)',4.2]]],
+['Grundschule Brandenburg',[[1,2,'A, B',1.5],[3,4,'C',3],[5,6,'D',4]]],
+['ISS grundlegend (BE)',[[7,8,'D–E (teils F)',4.7],[9,10,'F (teils G)',6.2]]],
+['ISS erweitert (BE)',[[7,8,'E (teils F)',5.2],[9,10,'F–G',6.5]]],
+['Oberschule EBR (BB)',[[7,7,'D, E',4.5],[8,8,'E, F',5.5],[9,9,'F',6],[10,10,'F, G',6.5]]],
+['Oberschule FOR (BB)',[[7,7,'E',5],[8,8,'E, F',5.5],[9,9,'F, G',6.5],[10,10,'G',7]]],
+['Gymnasium (BE, BB)',[[7,7,'E',5],[8,8,'F',6],[9,9,'G',7],[10,10,'H',8]]]
+];
+
+/* Niveau je Doppeljahrgang nach Schulform (aus NV) */
+const DN=['Berlin A, B (teils C); Brandenburg A, B','Berlin C (teils D); Brandenburg C','Berlin Kl. 5 C–D, Kl. 6 D (teils E); Brandenburg D','ISS grundlegend D–E (teils F), ISS erweitert E (teils F), Gymnasium Kl. 7 E, Kl. 8 F','ISS grundlegend F (teils G), ISS erweitert F–G, Gymnasium Kl. 9 G, Kl. 10 H'];
+
+const SRC=[
+['1.1','Ziele des Unterrichts','5','Leitbild, Rahmen'],
+['1.2','Fachbezogene Kompetenzbereiche: K1–K7 (S. 8–10), Leitideen L1–L5 (S. 11–12)','7–12','Linienstruktur, K-Zuordnungen'],
+['2','Kompetenzen und Standards; Niveaustufen je Jahrgang und Schulform: Berlin S. 13–16, Brandenburg S. 17–20','13–20','Jahrgangsbänder, Niveau-Raster'],
+['2.1','Prozessbezogene Standards K1–K7','21–25','K-Angaben je Station'],
+['3','Themen und Inhalte: kumulatives Lernen, Inhalte vorangehender Stufen als Voraussetzung, Vorgriffe auf F/G in 7/8','36–37','Begründung der Pfeile, Differenzierung 7/8'],
+['2.2','Inhaltsbezogene Standards L1 (26–27), L2 (28–29), L3 (30–31), L4 (32–33), L5 (34–35)','26–35','Kompetenzbeschreibungen'],
+['3.1','Themen und Inhalte: Zahlen und Operationen (Teilbarkeit C/D, Brüche D, rationale Zahlen E, Prozent E/F, Potenzen F–H)','38–43','Stationen z1–z10, Suchbegriffe'],
+['3.2','Größen und Messen (Geschwindigkeit und Dichte E, Kreis E, Pythagoras E, Bogenmaß H, Trigonometrie G)','44–49','Stationen g1–g8, r5, f10'],
+['3.3','Raum und Form (Winkelsätze D, Kongruenzsätze und Thales E, Ähnlichkeit E, Pythagoras E/G/H, Körper F/G)','50–55','Stationen r1–r6, g5, g6'],
+['3.4','Gleichungen und Funktionen (Distributivgesetz F, lineare Funktionen F, Gleichungssysteme F–H, quadratisch, trigonometrisch, exponentiell G/H)','56–61','Stationen f1–f10'],
+['3.5','Daten und Zufall (Spannweite D, Mittelwerte und Kreisdiagramm E, Boxplot F, Laplace E, bedingte Wahrscheinlichkeit G)','62–65','Stationen d1–d7'],
+['3.6','Wahlpflichtfach (Themenfelder ab Jg. 7 bzw. 9)','66','nicht in der Karte']
+];
+
+const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+const inc=id=>E.filter(e=>e[1]===id);
+const out=id=>E.filter(e=>e[0]===id);
+const walk=(id,f,seen=new Set())=>{for(const e of f(id)){const o=f===inc?e[0]:e[1];if(!seen.has(o)){seen.add(o);walk(o,f,seen)}}return seen};
+const LVL='ABCDEFGH';
+const lv=n=>LVL.indexOf(n.n[0]);
+const order=(a,b)=>a.b-b.b||lv(a)-lv(b)||a.L-b.L;
+const tit=n=>n.t.replace(/\u00ad/g,'');
+const $=i=>document.getElementById(i);
+const reduce=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const go=el=>el.scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'});
+
+/* Topologische Reihenfolge einer Teilmenge (Kahn), bei Gleichstand nach Band, Niveau, Leitidee */
+const topo=set=>{const ids=[...set];const deg=Object.fromEntries(ids.map(i=>[i,E.filter(e=>e[1]===i&&set.has(e[0])).length]));const res=[];let ready=ids.filter(i=>!deg[i]);while(ready.length){ready.sort((a,b)=>order(byId[a],byId[b]));const i=ready.shift();res.push(i);for(const e of E)if(e[0]===i&&set.has(e[1])&&!--deg[e[1]])ready.push(e[1])}return res};
+
+/* Karte */
+const svg=$('map');
+const NS='http://www.w3.org/2000/svg';
+const CW=[160,160,250,380,320],X0=125;
+const cs=CW.map((w,i)=>X0+CW.slice(0,i).reduce((a,c)=>a+c,0));
+const rowY=l=>112+(l-1)*124;
+const pos={};
+for(let l=1;l<=5;l++)for(let b=0;b<5;b++){const g=N.filter(n=>n.L===l&&n.b===b);g.forEach((n,j)=>{pos[n.id]={x:cs[b]+CW[b]*(j+1)/(g.length+1),y:rowY(l),j}})}
+const wrap=(t,m)=>{const w=t.split(' ');const L=[];let c='';for(const x of w){if((c+' '+x).trim().length>m&&c){L.push(c);c=x}else c=(c+' '+x).trim()}if(c)L.push(c);return L};
+let h='';
+h+=`<defs><marker id="mo" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="mi" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto" overflow="visible"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>`;
+cs.forEach((x,i)=>{h+=`<rect x="${x}" y="0" width="${CW[i]}" height="680" fill="${i%2?'var(--soft)':'none'}"/><line x1="${x}" y1="10" x2="${x}" y2="670" stroke="var(--line)"/><text x="${x+CW[i]/2}" y="24" text-anchor="middle" font-weight="800" font-size="16">${BN[i]}</text><text x="${x+CW[i]/2}" y="42" text-anchor="middle" font-size="12.5" style="fill:var(--mute)">Niveau ${BV[i]}</text>`});
+for(let l=1;l<=5;l++){const st=N.filter(n=>n.L===l).sort((a,b)=>a.b-b.b||pos[a.id].j-pos[b.id].j);const y=rowY(l);const xe=pos[st[st.length-1].id].x;
+h+=`<g class="ln" data-l="${l}"><line x1="${X0-4}" y1="${y}" x2="${xe+30}" y2="${y}" stroke="${col(l)}" stroke-width="9" stroke-linecap="round"/>`;
+wrap(LN[l],13).forEach((s,i)=>{h+=`<text x="10" y="${y-10+i*15}" font-size="13" font-weight="${i?600:800}" style="fill:${col(l)}">${i?'':'L'+l+' '}${esc(s)}</text>`});h+='</g>'}
+h+='<g id="ov"></g>';
+for(const n of N){const p=pos[n.id];const up=p.j%2===1;const lines=wrap(tit(n),15);
+h+=`<g class="st" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(tit(n))}, ${BN[n.b]}">`;
+h+=n.x?`<circle class="o" cx="${p.x}" cy="${p.y}" r="13" fill="var(--bg)" stroke="${col(n.L)}" stroke-width="5"/><circle cx="${p.x}" cy="${p.y}" r="5" fill="${col(n.L)}"/>`:`<circle class="o" cx="${p.x}" cy="${p.y}" r="9" fill="var(--bg)" stroke="${col(n.L)}" stroke-width="4"/>`;
+lines.forEach((s,i)=>{const y=up?p.y-20-(lines.length-1-i)*14:p.y+28+i*14;h+=`<text x="${p.x}" y="${y}" text-anchor="middle" font-size="12.5" font-weight="${n.x?700:400}">${esc(s)}</text>`});
+h+=`<circle cx="${p.x}" cy="${p.y}" r="22" fill="transparent"/></g>`}
+svg.innerHTML=h;
+const ov=svg.querySelector('#ov');
+const curve=(a,b)=>{const p=pos[a],q=pos[b];if(p.y===q.y){const d=Math.min(60,Math.abs(q.x-p.x)/2);return `M${p.x} ${p.y}C${p.x+(q.x-p.x)/3} ${p.y-d},${q.x-(q.x-p.x)/3} ${q.y-d},${q.x} ${q.y}`}const mx=(p.x+q.x)/2;return `M${p.x} ${p.y}C${mx} ${p.y},${mx} ${q.y},${q.x} ${q.y}`};
+
+/* Themensuche */
+const norm=s=>s.replace(/\u00ad/g,'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/\s+/g,' ').trim();
+const IDX=N.map(n=>({n,t:norm(tit(n)),k:(KW[n.id]||'').split(',').map(s=>s.trim()).filter(Boolean).map(s=>({s,v:norm(s)}))}));
+function search(q){
+const toks=norm(q).split(' ').filter(Boolean);if(!toks.length)return[];
+const res=[];
+for(const x of IDX){let sc=0,hit=null,okAll=true;
+for(const t of toks){let best=0,bk=null;
+if(x.t.startsWith(t))best=100;else if(x.t.split(/[ ,&:-]+/).some(w=>w.startsWith(t)))best=85;else if(x.t.includes(t))best=60;
+for(const k of x.k){let s=0;if(k.v===t)s=90;else if(k.v.startsWith(t))s=75;else if(k.v.split(/[ -]+/).some(w=>w.startsWith(t)))s=65;else if(t.length>2&&k.v.includes(t))s=40;if(s>best){best=s;bk=k.s}}
+if(!best){okAll=false;break}sc+=best;if(bk&&!hit)hit=bk}
+if(okAll)res.push({n:x.n,sc:sc+(x.n.x?3:0),hit})}
+return res.sort((a,b)=>b.sc-a.sc||order(a.n,b.n)).slice(0,8)}
+const q=$('q'),ql=$('qlist');let hits=[],act=-1;
+const mark=(s,qq)=>{const t=norm(qq).split(' ')[0];const i=t?norm(s).indexOf(t):-1;return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+t.length))+'</mark>'+esc(s.slice(i+t.length))};
+function showList(){
+hits=search(q.value);act=hits.length?0:-1;
+if(!q.value.trim()){ql.hidden=true;q.setAttribute('aria-expanded','false');return}
+ql.innerHTML=hits.length?hits.map((r,i)=>`<li role="option" id="qo${i}" data-id="${r.n.id}" aria-selected="${i===act}"><span class="dot" style="background:${col(r.n.L)}"></span><span><b>${mark(tit(r.n),q.value)}</b><small>${BN[r.n.b]} · Niveau ${esc(r.n.n)} · L${r.n.L} ${esc(LN[r.n.L])}${r.hit&&!norm(tit(r.n)).includes(norm(q.value).split(' ')[0])?` · Treffer: „${esc(r.hit)}“`:''}</small></span></li>`).join(''):'<li role="option" aria-disabled="true"><span><b>Kein Treffer</b><small>Versuchen Sie einen Begriff aus dem Rahmenlehrplan, z. B. Teilbarkeit, Kongruenz, Zuordnung, Wahrscheinlichkeit.</small></span></li>';
+ql.hidden=false;q.setAttribute('aria-expanded','true');q.setAttribute('aria-activedescendant',act>=0?'qo'+act:'')}
+const setAct=i=>{act=i;ql.querySelectorAll('li[data-id]').forEach((li,j)=>li.setAttribute('aria-selected',j===act));q.setAttribute('aria-activedescendant','qo'+act);$('qo'+act)?.scrollIntoView({block:'nearest'})};
+const choose=id=>{ql.hidden=true;q.setAttribute('aria-expanded','false');q.value=tit(byId[id]);select(id);go($('weg'))};
+q.addEventListener('input',showList);
+q.addEventListener('focus',()=>{if(q.value.trim()&&q.value!==tit(byId[cur]||{t:''}))showList()});
+q.addEventListener('keydown',e=>{
+if(e.key==='ArrowDown'&&hits.length){e.preventDefault();if(ql.hidden)showList();else setAct((act+1)%hits.length)}
+else if(e.key==='ArrowUp'&&hits.length){e.preventDefault();setAct((act-1+hits.length)%hits.length)}
+else if(e.key==='Enter'){e.preventDefault();if(ql.hidden)showList();if(hits[act])choose(hits[act].n.id)}
+else if(e.key==='Escape'){ql.hidden=true;q.setAttribute('aria-expanded','false')}});
+ql.addEventListener('mousedown',e=>e.preventDefault());
+ql.addEventListener('click',e=>{const li=e.target.closest('li[data-id]');if(li)choose(li.dataset.id)});
+q.addEventListener('blur',()=>{ql.hidden=true;q.setAttribute('aria-expanded','false')});
+$('quick').innerHTML='Häufig: '+['z5','z8','f5','f6','r5','d5'].map(id=>`<button class="chip" data-q="${id}">${esc(tit(byId[id]))}</button>`).join('');
+$('quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)choose(b.dataset.q)});
+
+/* Anzeige-Umfang */
+let mode='all',cur=null;
+const setMode=m=>{mode=m;$('mAll').setAttribute('aria-pressed',m==='all');$('mDir').setAttribute('aria-pressed',m==='dir');if(cur)select(cur)};
+$('mAll').addEventListener('click',()=>setMode('all'));
+$('mDir').addEventListener('click',()=>setMode('dir'));
+
+/* Auswahl */
+const pick=$('pick');
+pick.innerHTML=[1,2,3,4,5].map(l=>`<optgroup label="L${l} ${esc(LN[l])}">`+N.filter(n=>n.L===l).sort(order).map(n=>`<option value="${n.id}">${esc(tit(n))} (${BN[n.b]})</option>`).join('')+'</optgroup>').join('');
+const chip=n=>`<button class="chip" data-go="${n.id}"><span class="dot" style="background:${col(n.L)}"></span>${esc(tit(n))} · ${BN[n.b].replace('Kl. ','')}</button>`;
+const edCard=(n,why)=>`<div class="ed"><button data-go="${n.id}"><span class="dot" style="background:${col(n.L)}"></span>${esc(tit(n))}</button><p>${BN[n.b]} · ${esc(why)}</p></div>`;
+const names=ids=>ids.map(k=>tit(byId[k])).join(', ');
+
+/* Karte Voraussetzungen & Folgethemen, nach Jahrgangsband gruppiert */
+function flowCol(id,set,dirEdges,isPre){
+if(!set.size)return `<p class="empty">${isPre?'Einstiegsstation: baut auf vorschulischen Erfahrungen auf (Zählen, Vergleichen, Sortieren).':'Innerhalb von Klasse 1–10 baut nichts weiter darauf auf. Fortsetzung in der Sekundarstufe II.'}</p>`;
+const scope=new Set([...set,id]);
+const ordered=topo(set);
+const groups=[0,1,2,3,4].map(b=>ordered.filter(k=>byId[k].b===b)).filter(g=>g.length);
+return groups.map(g=>`<div class="grp"><h4>${BN[byId[g[0]].b]}</h4>${g.map(k=>{const n=byId[k];const d=dirEdges.find(e=>e[isPre?0:1]===k);
+let sub;if(d)sub=esc(d[2]);else{const via=(isPre?E.filter(e=>e[0]===k&&scope.has(e[1])&&e[1]!==id).map(e=>e[1]):E.filter(e=>e[1]===k&&scope.has(e[0])&&e[0]!==id).map(e=>e[0]));sub=(isPre?'Führt über ':'Erreicht über ')+esc(names(via))}
+return `<button class="it${d?'':' ind'}" style="--c:${col(n.L)}" data-go="${k}"><b>${esc(tit(n))}</b>${d?'<span class="tg">direkt</span>':''}<small>Niveau ${esc(n.n)} · ${sub}</small></button>`}).join('')}</div>`).join('')}
+
+function select(id){
+const n=byId[id];if(!n)return;cur=id;
+pick.value=id;
+const I=inc(id),O=out(id),A=walk(id,inc),D=walk(id,out);
+const Ash=mode==='all'?A:new Set(I.map(e=>e[0])),Dsh=mode==='all'?D:new Set(O.map(e=>e[1]));
+/* Karte hervorheben */
+svg.classList.add('sel');
+svg.querySelectorAll('.st').forEach(g=>{const k=g.dataset.id;g.classList.toggle('dim',!(k===id||Ash.has(k)||Dsh.has(k)));g.querySelector('circle.o').setAttribute('stroke-width',k===id?(n.x?8:7):(byId[k].x?5:4))});
+const Ain=new Set([...Ash,id]),Din=new Set([...Dsh,id]);
+const pe=mode==='all'?E.filter(e=>Ash.has(e[0])&&Ain.has(e[1])):I;
+const de=mode==='all'?E.filter(e=>Din.has(e[0])&&Dsh.has(e[1])):O;
+ov.innerHTML=pe.map(e=>`<path d="${curve(e[0],e[1])}" fill="none" stroke="var(--mute)" stroke-width="${e[1]===id?2.8:1.8}" stroke-dasharray="6 5" marker-end="url(#mi)"/>`).join('')+de.map(e=>`<path d="${curve(e[0],e[1])}" fill="none" stroke="var(--ink)" stroke-width="${e[0]===id?3:2}" marker-end="url(#mo)"/>`).join('');
+/* Abschnitt Voraussetzungen & Folgethemen */
+$('wt').textContent=tit(n)+': Voraussetzungen und Folgethemen';
+$('stats').innerHTML=[[I.length,'direkte Voraussetzungen'],[A.size,'Voraussetzungen insgesamt'],[O.length,'direkte Folgethemen'],[D.size,'Folgethemen insgesamt']].map(([v,t])=>`<div class="stat"><b>${v}</b><span>${t}</span></div>`).join('');
+$('pre').innerHTML=flowCol(id,Ash,I,true);
+$('post').innerHTML=flowCol(id,Dsh,O,false);
+const c=$('cur');c.style.setProperty('--c',col(n.L));
+c.innerHTML=`<div class="chips" style="margin-bottom:6px"><span class="chip" style="cursor:default"><span class="dot" style="background:${col(n.L)}"></span>L${n.L} ${esc(LN[n.L])}</span>${n.x?'<span class="chip rlp" style="cursor:default">Basiskompetenz</span>':''}</div>
+<h3>${esc(tit(n))}</h3>
+<div class="chips"><span class="chip rlp" style="cursor:default">Niveau ${esc(n.n)}</span><span class="chip" style="cursor:default">${BN[n.b]} (Orientierung)</span><span class="chip" style="cursor:default">RLP ${esc(n.r)}</span></div>
+<p>${esc(n.k)}</p>
+${D.size?`<p><b>Fehlt dieses Thema,</b> sind ${D.size} spätere Themenbereiche gefährdet.</p>`:''}
+<div class="acts"><button class="btn pri" data-jump="netz">Steckbrief A–E</button><button class="btn" data-jump="karte">Auf der Karte zeigen</button><button class="btn" data-jump="detail" data-b="${n.b}">Tabelle ${BN[n.b]}</button></div>`;
+$('path').style.setProperty('--c',col(n.L));
+const seq=topo(A);
+$('path').innerHTML=seq.length?`<h3>Lernweg zum Aufarbeiten: ${seq.length} Schritte bis ${esc(tit(n))}</h3><p class="note" style="margin:0 0 12px">Wenn Grundlagen fehlen, prüfen Sie in dieser Reihenfolge, zum Beispiel mit den Diagnoseaufgaben im Steckbrief. Jeder Schritt steht erst, wenn seine eigenen Voraussetzungen davor stehen.</p><ol>${[...seq,id].map(k=>`<li style="--c:${col(byId[k].L)}"><span><button data-go="${k}">${esc(tit(byId[k]))}</button><small>${BN[byId[k].b]} · Niveau ${esc(byId[k].n)}${k===id?' · Ziel':''}</small></span></li>`).join('')}</ol>`:`<h3>Lernweg</h3><p class="note" style="margin:0">${esc(tit(n))} ist eine Einstiegsstation ohne Voraussetzungen innerhalb der Karte.</p>`;
+/* Steckbrief */
+$('inc').innerHTML=I.length?I.map(e=>edCard(byId[e[0]],e[2])).join(''):'<p class="note">Einstiegsstation: baut auf vorschulischen Erfahrungen auf (Zählen, Vergleichen, Sortieren).</p>';
+$('out').innerHTML=O.length?O.map(e=>edCard(byId[e[1]],e[2])).join(''):'<p class="note">Wird in der Sekundarstufe II weitergeführt.</p>';
+$('anc').innerHTML=[...A].map(k=>byId[k]).sort(order).map(chip).join('')||'<p class="note">Keine.</p>';
+$('desc').innerHTML=[...D].map(k=>byId[k]).sort(order).map(chip).join('')||'<p class="note">Keine innerhalb 1–10.</p>';
+const m=$('mid');m.style.setProperty('--c',col(n.L));
+m.innerHTML=`<div class="chips" style="margin-bottom:8px"><span class="chip" style="cursor:default"><span class="dot" style="background:${col(n.L)}"></span>L${n.L} ${esc(LN[n.L])}</span>${n.x?'<span class="chip rlp" style="cursor:default">Basiskompetenz</span>':''}</div>
+<h3>${esc(tit(n))}</h3>
+<div class="chips"><span class="chip rlp" style="cursor:default">Niveau ${esc(n.n)} · RLP</span><span class="chip" style="cursor:default">RLP ${esc(n.r)}</span>${n.K.split(' ').map(k=>`<span class="chip" style="cursor:default">${k}</span>`).join('')}</div>
+<h4><b>A</b>Thema und Kompetenzentwicklung</h4>
+<p style="margin:0">${esc(n.k)}</p>
+<p class="note">Eingeführt (Orientierung): ${BN[n.b]}. Wieder aufgegriffen: ${esc(n.v)}.</p>
+${n.g?`<div class="box" style="background:var(--soft)"><strong>Differenzierung</strong>${esc(n.g)}</div>`:''}
+<h4><b>B</b>Voraussetzungen</h4>
+<p style="margin:0 0 4px;font-weight:600">Unverzichtbar</p><ul>${n.u.map(u=>`<li>${esc(u[0])}</li>`).join('')}</ul>
+<p style="margin:8px 0 4px;font-weight:600">Hilfreich</p><ul>${n.h.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<div class="box err"><strong>Typische Schwierigkeiten und Fehlvorstellungen</strong>${n.f.map(esc).join(' · ')}</div>
+<h4><b>C</b>Bedeutung für später</h4>
+${O.length?`<ul>${O.map(e=>`<li><b>${esc(tit(byId[e[1]]))}</b> (${BN[byId[e[1]].b]}): ${esc(e[2])}</li>`).join('')}</ul>`:'<p style="margin:0">Fortsetzung in der Sekundarstufe II.</p>'}
+<h4><b>D</b>Wenn die Voraussetzung fehlt</h4>
+<p style="margin:0"><b>Erkennbar daran:</b> ${esc(n.sg)}</p>
+<p style="margin:6px 0 0"><b>Wiederholen und festigen:</b> ${esc(n.w)}</p>
+<p style="margin:6px 0 0"><b>Gefährdet sind:</b> ${D.size?[...D].map(k=>byId[k]).sort(order).map(x=>esc(tit(x))).join(', '):'keine Folgethemen in 1–10'}.</p>
+<h4><b>E</b>Diagnose</h4>
+${n.u.map(u=>`<div class="box dia"><strong>${esc(u[0])}</strong>${esc(u[1])}</div>`).join('')}`;
+try{if(location.hash.replace('#','')!==id&&!/^#(karte|weg|netz|baender|detail|ketten|quellen)$/.test(location.hash))history.replaceState(null,'','#'+id)}catch(_){}
+}
+svg.addEventListener('click',e=>{const g=e.target.closest('.st');if(g){select(g.dataset.id);q.value=tit(byId[g.dataset.id])}});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.st');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(g.dataset.id);q.value=tit(byId[g.dataset.id])}});
+pick.addEventListener('change',()=>{select(pick.value);q.value=tit(byId[pick.value])});
+document.addEventListener('click',e=>{
+const j=e.target.closest('[data-jump]');if(j){if(j.dataset.b)showBand(+j.dataset.b);go($(j.dataset.jump));return}
+const b=e.target.closest('[data-go]');if(b){const id=b.dataset.go;select(id);q.value=tit(byId[id]);const s=b.closest('section');go($(s&&s.id==='weg'?'weg':'netz'))}});
+
+/* Niveau-Raster */
+let nh='<div></div>'+[1,2,3,4,5,6,7,8,9,10].map(j=>`<div class="h">Jg. ${j}</div>`).join('');
+for(const [r,cells] of NV){nh+=`<div class="r" style="grid-column:1">${esc(r)}</div>`;for(const [a,b,t,k] of cells)nh+=`<div class="c" style="grid-column:${a+1}/${b+2};--k:${k}">${esc(t)}</div>`}
+$('niv').innerHTML=nh;
+$('bands').innerHTML=BT.map((r,b)=>`<div class="bd"><h3>${BN[b]}</h3><p class="nv">Niveau ${BV[b]} · Orientierung</p>${r.map((t,l)=>`<p><span class="dot" style="background:${col(l+1)}"></span><span>${esc(t)}</span></p>`).join('')}</div>`).join('');
+
+/* Detailtabellen je Doppeljahrgang */
+const TABN=['1/2','3/4','5/6','7/8','9/10'];
+$('tabs').innerHTML=TABN.map((t,b)=>`<button role="tab" id="tab${b}" aria-selected="false" aria-controls="dpanel">Klasse ${t}</button>`).join('');
+function showBand(b){
+TABN.forEach((_,i)=>{const t=$('tab'+i);t.setAttribute('aria-selected',i===b);t.tabIndex=i===b?0:-1});
+$('dpanel').setAttribute('aria-labelledby','tab'+b);
+const st=N.filter(n=>n.b===b);
+$('dt').textContent=`Klasse ${TABN[b]}: ${st.length} Themenbereiche`;
+$('dn').textContent='Niveaustufen: '+DN[b];
+$('dsum').innerHTML=BT[b].map((t,l)=>`<p><span class="dot" style="background:${col(l+1)}"></span><span><b>L${l+1}</b> ${esc(t)}</span></p>`).join('');
+$('td').querySelector('thead tr').innerHTML=`<th>Thema</th><th>${b?'Voraussetzungen aus früheren Jahrgängen':'Voraussetzungen (Schulanfang)'}</th><th>Kompetenzen in ${TABN[b]}</th><th>Typische Schwierigkeiten</th><th>Diagnoseaufgaben</th><th>${b<4?'Anschluss in späteren Jahrgängen':'Anschluss in Sek II'}</th>`;
+$('td').querySelector('tbody').innerHTML=topo(new Set(st.map(n=>n.id))).map(k=>byId[k]).map(n=>{
+const I=inc(n.id),O=out(n.id);
+const early=I.filter(e=>byId[e[0]].b<b).map(e=>`<li>${esc(tit(byId[e[0]]))} (${BN[byId[e[0]].b]})</li>`).join('');
+const same=I.filter(e=>byId[e[0]].b===b).map(e=>esc(tit(byId[e[0]]))).join(', ');
+const nx=O.filter(e=>byId[e[1]].b>b);
+const nxt=nx.length?nx.map(e=>`<li><b>${esc(tit(byId[e[1]]))}</b> (${BN[byId[e[1]].b]}): ${esc(e[2])}</li>`).join(''):O.length?O.map(e=>`<li><b>${esc(tit(byId[e[1]]))}</b> (im selben Doppeljahrgang): ${esc(e[2])}</li>`).join(''):`<li>Sekundarstufe II: ${esc(n.v)}</li>`;
+return `<tr><td><span class="dot" style="background:${col(n.L)};display:inline-block;margin-right:6px"></span><button class="lk" data-go="${n.id}">${esc(tit(n))}</button><span class="tag">Niveau ${esc(n.n)} (RLP ${esc(n.r)})</span>${n.g?`<span class="tag">${esc(n.g)}</span>`:''}</td>
+<td><ul>${early}${n.u.map(u=>`<li>${esc(u[0])}</li>`).join('')}</ul>${same?`<span class="tag">Im selben Doppeljahrgang vorher: ${same}</span>`:''}</td>
+<td>${esc(n.k)}<span class="tag">Vertieft: ${esc(n.v)}</span></td><td><ul>${n.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></td>
+<td><ul>${n.u.map(u=>`<li>${esc(u[1])}</li>`).join('')}</ul></td><td><ul>${nxt}</ul></td></tr>`}).join('');
+}
+$('tabs').addEventListener('click',e=>{const t=e.target.closest('[role=tab]');if(t)showBand(+t.id.slice(3))});
+$('tabs').addEventListener('keydown',e=>{const i=TABN.findIndex((_,k)=>$('tab'+k).getAttribute('aria-selected')==='true');let j=null;if(e.key==='ArrowRight')j=(i+1)%5;else if(e.key==='ArrowLeft')j=(i+4)%5;if(j!==null){e.preventDefault();showBand(j);$('tab'+j).focus()}});
+showBand(3);
+
+/* Ketten */
+$('chains').innerHTML=C.map(([t,ids])=>`<div class="ch"><h3>${esc(t)}</h3><ol>${ids.map((id,i)=>{const n=byId[id];const e=i<ids.length-1?E.find(x=>x[0]===id&&x[1]===ids[i+1]):null;return `<li style="--c:${col(n.L)}"><i></i><button data-go="${id}">${esc(tit(n))}</button><small>${BN[n.b]} · ${esc(n.n)}</small>${e?`<p>↓ ${esc(e[2])}</p>`:''}</li>`}).join('')}</ol></div>`).join('');
+
+/* Quellen */
+$('src').innerHTML=SRC.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+addEventListener('claude:export',e=>e.detail.setRows('#explorer',N.slice().sort(order).map(n=>({'Thema':tit(n),'Leitidee':'L'+n.L+' '+LN[n.L],'Jahrgangsband (Orientierung)':BN[n.b],'Niveau':n.n+' (RLP)','RLP-Stelle':n.r,'Kompetenzen':n.k,'Suchbegriffe':KW[n.id]||'','Unverzichtbar':n.u.map(u=>u[0]).join('; '),'Hilfreich':n.h.join('; '),'Fehlvorstellungen':n.f.join('; '),'Braucht':inc(n.id).map(x=>tit(byId[x[0]])+': '+x[2]).join(' | '),'Gebraucht für':out(n.id).map(x=>tit(byId[x[1]])+': '+x[2]).join(' | '),'Alle Voraussetzungen':topo(walk(n.id,inc)).map(k=>tit(byId[k])).join(' → '),'Erkennbar an':n.sg,'Wiederholen':n.w,'Diagnose':n.u.map(u=>u[1]).join(' | ')}))));
+
+const start=location.hash.slice(1);
+select(byId[start]?start:'f5');
+q.value='';
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(byId[k]&&k!==cur){select(k);q.value=tit(byId[k])}});
+}
+</script>
+<script>
+{
+const box=document.getElementById('install'),btn=box.querySelector('button'),tip=box.querySelector('p');
+let ask=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;box.hidden=btn.hidden=false});
+btn.addEventListener('click',async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;box.hidden=btn.hidden=true});
+addEventListener('appinstalled',()=>{box.hidden=true});
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(ios&&!navigator.standalone)box.hidden=tip.hidden=false;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Offline-Modus nicht verfügbar',e));
+}
+</script>
+</body>
+</html>
